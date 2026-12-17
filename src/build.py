@@ -4,6 +4,7 @@ import sys, os, shutil, html, json, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import cases as D
 import council as K
+import offices as O
 import hashlib
 VER = hashlib.md5(open(os.path.join(HERE,'site.css'),'rb').read()+open(os.path.join(HERE,'site.js'),'rb').read()).hexdigest()[:8]
 
@@ -136,7 +137,7 @@ def page(path, title, body, desc='', crumbs=None, active=''):
     if crumbs:
         crumb = '<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>' + ''.join(
             ('<li><a href="%s">%s</a></li>' % (E(h), E(t))) if h else '<li aria-current="page">%s</li>' % E(t) for t, h in crumbs) + '</ol></nav>'
-    nav = [('/pg-county/', 'Counties'), ('/pg-county/council/', 'Council'), ('/learn/', 'Learn'), ('/act/', 'Take action'), ('/about/', 'About')]
+    nav = [('/pg-county/', 'Counties'), ('/pg-county/council/', 'Council'), ('/pg-county/offices/', 'Offices'), ('/learn/', 'Learn'), ('/act/', 'Take action'), ('/about/', 'About')]
     navh = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in nav)
     full_title = (title + ' | Maryland Watch') if title != 'Maryland Watch' else 'Maryland Watch: follow the money in Maryland counties'
     return '''<!doctype html>
@@ -337,7 +338,7 @@ def case_page(i, c):
 </section>
 %s
 <nav class="pn" aria-label="Other cases">%s%s</nav>
-</div></div>''' % (c['id'], E(POT[c['id']]), E(c['title']), E(c['who']), district_chip(CASE_DISTRICT.get(c['id'])), money(c['dollars']), tag(c['dollars_label']), E(c['dollars_note']), E(c['hit']), E(c['title']),
+</div></div>''' % (c['id'], E(POT[c['id']]), E(c['title']), E(c['who']), district_chip(CASE_DISTRICT.get(c['id'])) + ('<p class="ochips"><span>Offices involved:</span> %s</p>' % ' '.join('<a href="/pg-county/offices/#%s">%s</a>' % (k, E(n)) for k, n in O.case_offices(c['id']))), money(c['dollars']), tag(c['dollars_label']), E(c['dollars_note']), E(c['hit']), E(c['title']),
                     tochtml, SINCE[c['id']], ver, extra, vsec, flags, rules, right, wrong, recs, qs, their, letters,
                     ('<section><h2>More documents for this case</h2><ul class="list">%s</ul></section>' % more) if more else '',
                     ('<a href="/pg-county/%s/"><small>Previous</small>%s %s</a>' % (prev['slug'], prev['id'], E(prev['title']))) if prev else '<span></span>',
@@ -411,6 +412,37 @@ def about():
     write('/about/', page('/about/', 'About', body, 'Maryland Watch is a public oversight project tracking county money across Maryland.', [('Home', '/'), ('About', None)], '/about/'))
 
 
+def offices_page():
+    allo = O.offices()
+    order = sorted(allo.items(), key=lambda kv: (-len(kv[1]['cases']), kv[1]['name']))
+    cards = ''
+    for k, o in order:
+        cl = ''.join('<li><a href="/pg-county/%s/">%s</a> %s</li>' % (c['slug'], c['id'], E(c['title'])) for c in sorted(o['cases'].values(), key=lambda c: c['id']))
+        named = ''.join('<li><b>%s:</b> %s</li>' % (cid, E(t)) for cid, t in o.get('named', []))
+        recs = ''.join('<li><b>%s:</b> %s</li>' % (cid, E(r)) for cid, r in o['records'])
+        qs = ''.join('<li><b>%s:</b> %s</li>' % (cid, E(q)) for cid, q in o['questions'])
+        cards += """<article class="ocard" id="%s" data-text="%s"><h3>%s</h3>
+<p class="onums"><span><b>%d</b> cases</span><span><b>%d</b> records it holds</span><span><b>%d</b> open questions</span></p>
+<h4>Connected cases</h4><ul>%s</ul>%s%s%s
+<p class="small"><b>Contact:</b> %s</p></article>""" % (k, E((o['name'] + ' ' + ' '.join(c['title'] for c in o['cases'].values())).lower()), E(o['name']),
+            len(o['cases']), len(o['records']), len(o['questions']), cl,
+            ('<h4>What the records show about this office</h4><ul>%s</ul>' % named) if named else '',
+            ('<details><summary>Records this office holds (%d)</summary><ul>%s</ul></details>' % (len(o['records']), recs)) if recs else '',
+            ('<details><summary>Questions for this office (%d)</summary><ul>%s</ul></details>' % (len(o['questions']), qs)) if qs else '',
+            E(o['contact']))
+    jump = ''.join('<a class="chip" href="#%s">%s</a>' % (k, E(o['name'])) for k, o in order)
+    body = """<section class="hero hero-sm"><div class="wrap"><p class="kick">For public employees and residents</p><h1>County offices in these cases</h1>
+<p class="lead">Every county office tied to a case: the cases it touches, the records it holds that would settle them, and the questions waiting on it. If you work in one of these offices, this is what the public is asking your office for.</p></div></section>
+<div class="wrap">
+<div class="filters"><label for="oq">Find an office or case</label><input id="oq" type="search" placeholder="Office name or topic" autocomplete="off"></div>
+<div class="chips ojump">%s</div>
+<div class="ogrid">%s</div>
+<p class="small">Being listed here is not a finding against an office. It means a public record ties the office to the money, or the office holds records that would answer the open questions.</p>
+</div>""" % (jump, cards)
+    write('/pg-county/offices/', page('/pg-county/offices/', "County offices in these cases", body, "Every Prince George's County office connected to these cases: records it holds and questions waiting on it.",
+                                      [('Home', '/'), ("Prince George's County", '/pg-county/'), ('Offices', None)], '/pg-county/offices/'))
+
+
 def council_page():
     def card(m):
         key, name, seat, dist, status, note, url, comm = m
@@ -467,7 +499,7 @@ def assets():
     shutil.copy(os.path.join(HERE, 'anton-latin-400-normal.woff'), OUT + '/assets/anton.woff')
     open(OUT + '/assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111"/><rect x="5" y="5" width="11" height="11" fill="#F2B705"/><rect x="16" y="5" width="11" height="11" fill="#C8102E"/><rect x="5" y="16" width="11" height="11" fill="#C8102E"/><rect x="16" y="16" width="11" height="11" fill="#F2B705"/></svg>')
     if os.path.exists(PDF_SRC): shutil.copy(PDF_SRC, OUT + '/files/' + PDF_NAME)
-    urls = ['/', '/pg-county/', '/pg-county/council/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
+    urls = ['/', '/pg-county/', '/pg-county/council/', '/pg-county/offices/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
     open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>%s%s</loc></url>' % (SITE, u) for u in urls) + '</urlset>')
     open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
     open(OUT + '/CNAME', 'w').write('marylandwatch.org\n')
@@ -478,6 +510,6 @@ def assets():
 if __name__ == '__main__':
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
-    assets(); home(); county(); council_page(); learn(); act(); about(); notfound()
+    assets(); home(); county(); council_page(); offices_page(); learn(); act(); about(); notfound()
     for i, c in enumerate(D.CASES): case_page(i, c)
     print('built', sum(len(f) for _, _, f in os.walk(OUT)), 'files')

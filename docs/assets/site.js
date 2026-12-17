@@ -17,6 +17,8 @@ var list=$('#cases');if(list){var q=$('#q'),sort=$('#sort'),pot='all',cnt=$('#co
  q.addEventListener('input',apply);
  $$('.chip').forEach(function(b){b.addEventListener('click',function(){pot=b.dataset.pot;$$('.chip').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});apply()})});
  var orig=$$('.case',list);sort.addEventListener('change',function(){var a=orig.slice();if(sort.value==='dollars')a.sort(function(x,y){return y.dataset.dollars-x.dataset.dollars});a.forEach(function(c){list.appendChild(c)})});apply()}
+// office filter
+var oq=$('#oq');if(oq)oq.addEventListener('input',function(){var t=oq.value.toLowerCase().trim();$$('.ocard').forEach(function(c){c.hidden=t&&c.dataset.text.indexOf(t)<0})});
 // copy letter
 $$('.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).textContent;
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Letter copied. Paste it into your email.')},function(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.target));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Letter selected. Press copy.')})})});
