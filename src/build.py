@@ -3,6 +3,7 @@
 import sys, os, shutil, html, json, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import cases as D
+import council as K
 
 OUT = os.path.join(HERE, '..', 'docs')
 FORM_URL = ''   # Google Form link. Empty = download button points straight at the PDF.
@@ -23,6 +24,7 @@ TITLE = {'council': 'County Council', 'law': 'County Executive / Office of Law',
          'ola': 'Maryland Office of Legislative Audits', 'osp': 'Office of the State Prosecutor'}
 SINCE = {'PG-01': 'Jan 2026', 'PG-02': 'Feb 24, 2026', 'PG-03': 'FY2024', 'PG-04': 'FY2025', 'PG-05': 'May 29, 2026',
          'PG-06': 'FY2026', 'PG-07': 'FY2026', 'PG-08': 'FY2024', 'PG-09': 'FY2024', 'PG-10': 'Dec 2024', 'PG-11': 'FY2026'}
+CASE_DISTRICT = {'PG-03': 8, 'PG-04': 8, 'PG-05': 8, 'PG-07': 8}
 POT = {'PG-01': 'Council grants', 'PG-02': 'Parks money', 'PG-03': 'Council grants', 'PG-04': 'Casino money',
        'PG-05': 'Casino money', 'PG-06': 'Casino money', 'PG-07': 'Council grants', 'PG-08': 'Council grants',
        'PG-09': 'Audits', 'PG-10': 'Federal relief', 'PG-11': 'Council office'}
@@ -84,6 +86,45 @@ def email_of(k):
     m = re.search(r'[\w.+-]+@[\w.-]+', contact(k))
     return m.group(0) if m else ''
 
+
+# ------------------------------------------------------------------ council helpers
+VCLS = {'Aye': 'aye', 'Nay': 'nay', 'Abstain': 'abs', 'Absent': 'out'}
+def face(key, size='sm'):
+    m = K.MEM.get(key)
+    if not m: return ''
+    if key in K.PHOTO:
+        return '<img class="face face-%s" src="/assets/council/%s.jpg" alt="%s" loading="lazy" width="96" height="120">' % (size, key, E(m[1]))
+    ini = ''.join(w[0] for w in m[1].replace('.', '').split()[:3:2])
+    return '<span class="face face-%s face-ph" role="img" aria-label="%s">%s</span>' % (size, E(m[1]), E(ini))
+
+def who(key):
+    m = K.MEM.get(key)
+    if not m: return E(key or 'Not recorded')
+    return '<a class="who-link" href="/pg-county/council/#%s">%s<span>%s<small>%s%s</small></span></a>' % (key, face(key), E(m[1]), E(m[2]), ', former' if m[4] == 'former' else '')
+
+def district_chip(n):
+    if not n: return ''
+    rep = [m for m in K.MEMBERS if m[3] == n and m[4] == 'current']
+    r = (' &middot; represented by <a href="/pg-county/council/#%s">%s</a>' % (rep[0][0], E(rep[0][1]))) if rep else ''
+    return '<p class="dchip"><span>Money aimed at</span> <b>District %d</b>%s</p>' % (n, r)
+
+def vote_block(v):
+    t = K.tally(v)
+    tl = ', '.join('%d %s' % (t[x], x.lower()) for x in ('Aye', 'Nay', 'Abstain', 'Absent') if t.get(x))
+    home = ''
+    md = K.MEM.get(v['mover'])
+    if v['district'] and md and md[3] == v['district']:
+        home = '<p class="flagline">Moved by the council member who represents District %d, where this money was aimed.</p>' % v['district']
+    roll = ''.join('<li class="rc rc-%s">%s<span class="rn">%s</span><span class="rv">%s</span></li>' % (VCLS[r], face(key), E(K.MEM[key][1]), r)
+                   for key, r in sorted(v['roll'].items(), key=lambda kv: ('Aye', 'Nay', 'Abstain', 'Absent').index(kv[1])))
+    req = who(v['requester']) if v['requester'] in K.MEM else E(v['requester'])
+    return """<div class="vote"><div class="vhead"><a class="vfile" href="%s" target="_blank" rel="noopener">%s</a><span class="vdate">%s %s</span></div>
+<h3>%s</h3><p>%s</p>%s
+<div class="leads"><div><small>Requested by</small>%s</div><div><small>Moved by</small>%s</div><div><small>Seconded by</small>%s</div></div>
+<p class="tl"><b>Final vote:</b> %s</p><ul class="roll">%s</ul>
+<p class="small">Source: <a href="%s" target="_blank" rel="noopener">Prince George's County Legistar</a>, %s roll call.</p></div>""" % (
+        K.LEGISTAR, v['file'], E(v['action'].capitalize()), E(v['date']), E(v['label']), E(v['what']), home, req, who(v['mover']), who(v['seconder']), tl, roll, K.LEGISTAR, E(v['action']))
+
 DL_HREF = FORM_URL or '/files/' + PDF_NAME
 
 # ------------------------------------------------------------------ layout
@@ -93,7 +134,7 @@ def page(path, title, body, desc='', crumbs=None, active=''):
     if crumbs:
         crumb = '<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>' + ''.join(
             ('<li><a href="%s">%s</a></li>' % (E(h), E(t))) if h else '<li aria-current="page">%s</li>' % E(t) for t, h in crumbs) + '</ol></nav>'
-    nav = [('/pg-county/', 'Counties'), ('/learn/', 'Learn'), ('/act/', 'Take action'), ('/about/', 'About')]
+    nav = [('/pg-county/', 'Counties'), ('/pg-county/council/', 'Council'), ('/learn/', 'Learn'), ('/act/', 'Take action'), ('/about/', 'About')]
     navh = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in nav)
     full_title = (title + ' | Maryland Watch') if title != 'Maryland Watch' else 'Maryland Watch: follow the money in Maryland counties'
     return '''<!doctype html>
@@ -180,10 +221,10 @@ def county():
 <h3><a href="/pg-county/%s/">%s</a></h3>
 <p class="big">%s %s</p>
 <p class="hit">%s</p>
-<dl class="meta"><div><dt>Open since</dt><dd>%s</dd></div><div><dt>Red flags</dt><dd>%d</dd></div><div><dt>Who can answer</dt><dd>%s</dd></div></dl>
+<dl class="meta"><div><dt>Open since</dt><dd>%s</dd></div><div><dt>Red flags</dt><dd>%d</dd></div><div><dt>Money aimed at</dt><dd>%s</dd></div><div><dt>Council votes</dt><dd>%s</dd></div><div><dt>Who can answer</dt><dd>%s</dd></div></dl>
 <a class="btn btn-dark" href="/pg-county/%s/">Open the case</a></article>''' % (
             E(POT[c['id']]), E((c['title'] + ' ' + c['who'] + ' ' + c['hit']).lower()), c['dollars'], c['id'], E(POT[c['id']]),
-            c['slug'], E(c['title']), money(c['dollars']), tag(c['dollars_label']), E(c['hit']), SINCE[c['id']], len(c['flags']), E(who), c['slug'])
+            c['slug'], E(c['title']), money(c['dollars']), tag(c['dollars_label']), E(c['hit']), SINCE[c['id']], len(c['flags']), ('District %d' % CASE_DISTRICT[c['id']]) if c['id'] in CASE_DISTRICT else 'Not district-specific', (', '.join(v['file'] for v in K.case_votes(c['id'])) or 'None found'), E(who), c['slug'])
     flags = sum(len(c['flags']) for c in D.CASES)
     qs = sum(len(c['questions']) for c in D.CASES)
     recs = sum(len(c['records']) for c in D.CASES)
@@ -257,13 +298,15 @@ def case_page(i, c):
 <div class="lbtns"><button class="btn btn-dark copy" data-target="L-%s-%s">Copy the letter</button>%s</div></div>''' % (
             E(TITLE.get(k, k)), E(contact(k)), c['id'], k, E('Subject: ' + subj + '\n\n' + bodytxt), c['id'], k,
             ('<a class="btn btn-ghost-dark" href="%s">Open in my email</a>' % E(mailto)) if mailto else '')
-    toc = [('show', 'What the records show'), ('flags', 'Red flags'), ('rules', 'Rules that apply'), ('know', 'How we would know'),
+    cv = K.case_votes(c['id'])
+    vsec = ('<section id="votes"><h2>The votes</h2><p class="small">Who asked for it, who moved it and how every member voted. A yes vote is not wrongdoing.</p>%s</section>' % ''.join(vote_block(v) for v in cv)) if cv else '<section id="votes"><h2>The votes</h2><p>We found no separate Council vote on these specific payments. They came out of grant budgets the Council approves each year.</p></section>'
+    toc = [('show', 'What the records show'), ('votes', 'The votes'), ('flags', 'Red flags'), ('rules', 'Rules that apply'), ('know', 'How we would know'),
            ('records', 'Records that would settle it'), ('questions', 'Open questions'), ('theirs', 'Their side'), ('act', 'What you can do')]
     tochtml = ''.join('<li><a href="#%s">%s</a></li>' % (a, t) for a, t in toc)
     body = '''
 <section class="hero hero-sm hero-case"><div class="wrap">
 <p class="kick">Case %s &middot; %s</p><h1>%s</h1>
-<p class="who"><b>Who:</b> %s</p>
+<p class="who"><b>Who:</b> %s</p>%s
 <div class="bignum"><span class="n">%s</span> %s<p class="small">%s</p></div>
 <p class="lead"><b>Why it matters to residents:</b> %s</p>
 <div class="herobtns"><a class="btn btn-gold" href="#act">What can I do?</a><button class="btn btn-ghost share" data-title="%s">Share this case</button></div>
@@ -273,6 +316,7 @@ def case_page(i, c):
 <p class="small">Open since: <b>%s</b></p></aside>
 <div class="casebody">
 <section id="show"><h2>What the records show</h2><ul class="ver">%s</ul>%s</section>
+%s
 <section id="flags"><h2>Red flags</h2><p class="small">A red flag is a reason to ask, not a finding.</p>%s</section>
 <section id="rules"><h2>The rules that apply</h2><ul class="list">%s</ul><p class="small">General information, not legal advice. Read the source.</p></section>
 <section id="know"><h2>How we would know</h2><div class="know"><div class="ok"><h3>If the money was handled right, these records exist</h3><ul>%s</ul></div>
@@ -291,8 +335,8 @@ def case_page(i, c):
 </section>
 %s
 <nav class="pn" aria-label="Other cases">%s%s</nav>
-</div></div>''' % (c['id'], E(POT[c['id']]), E(c['title']), E(c['who']), money(c['dollars']), tag(c['dollars_label']), E(c['dollars_note']), E(c['hit']), E(c['title']),
-                    tochtml, SINCE[c['id']], ver, extra, flags, rules, right, wrong, recs, qs, their, letters,
+</div></div>''' % (c['id'], E(POT[c['id']]), E(c['title']), E(c['who']), district_chip(CASE_DISTRICT.get(c['id'])), money(c['dollars']), tag(c['dollars_label']), E(c['dollars_note']), E(c['hit']), E(c['title']),
+                    tochtml, SINCE[c['id']], ver, extra, vsec, flags, rules, right, wrong, recs, qs, their, letters,
                     ('<section><h2>More documents for this case</h2><ul class="list">%s</ul></section>' % more) if more else '',
                     ('<a href="/pg-county/%s/"><small>Previous</small>%s %s</a>' % (prev['slug'], prev['id'], E(prev['title']))) if prev else '<span></span>',
                     ('<a class="nx" href="/pg-county/%s/"><small>Next</small>%s %s</a>' % (nxt['slug'], nxt['id'], E(nxt['title']))) if nxt else '<span></span>')
@@ -365,6 +409,47 @@ def about():
     write('/about/', page('/about/', 'About', body, 'Maryland Watch is a public oversight project tracking county money across Maryland.', [('Home', '/'), ('About', None)], '/about/'))
 
 
+def council_page():
+    def card(m):
+        key, name, seat, dist, status, note, url, comm = m
+        rec, led = K.member_record(key)
+        voted = sum(rec.values())
+        bar = ''.join('<span class="seg seg-%s" style="flex:%d" title="%s: %d"></span>' % (VCLS[x], rec[x], x, rec[x]) for x in ('Aye', 'Nay', 'Abstain', 'Absent') if rec[x])
+        nums = ' '.join('<span class="n-%s"><b>%d</b> %s</span>' % (VCLS[x], rec[x], x.lower()) for x in ('Aye', 'Nay', 'Abstain', 'Absent'))
+        comm_h = ('<p class="comm"><b>Covers:</b> %s</p>' % E(', '.join(comm))) if comm else ('<p class="comm small">Communities not listed on the Council\'s page for this district.</p>' if status == 'current' else '')
+        ledh = ''.join('<li><a href="/pg-county/%s/#votes">%s</a>: %s</li>' % (next(c['slug'] for c in D.CASES if c['id'] == v['cases'][0]), v['file'], ', '.join(r)) for v, r in led)
+        votes_h = ('<div class="rec"><p class="small">On the %d key votes in these cases (%d while in office):</p><div class="bar">%s</div><p class="nums">%s</p></div>' % (len(K.VOTES), voted, bar, nums)) if voted else '<p class="small">Not on the Council for these key votes.</p>'
+        return """<article class="mcard" id="%s"><div class="mtop">%s<div><p class="seat">%s%s</p><h3>%s</h3>%s</div></div>%s%s%s%s</article>""" % (
+            key, face(key, 'lg'), E(seat), ' <span class="former">Former</span>' if status == 'former' else '', E(name),
+            ('<p class="small">%s</p>' % E(note)) if note else '', comm_h, votes_h,
+            ('<div class="led"><p><b>Led or moved:</b></p><ul>%s</ul></div>' % ledh) if ledh else '',
+            ('<p class="small"><a href="%s" target="_blank" rel="noopener">Council page</a> &middot; Photo: pgccouncil.us</p>' % url) if url else ('<p class="small">Photo: pgccouncil.us</p>' if key in K.PHOTO else ''))
+    cur = [m for m in K.MEMBERS if m[4] == 'current']
+    old = [m for m in K.MEMBERS if m[4] == 'former']
+    head = ''.join('<th scope="col"><a href="/pg-county/%s/#votes">%s</a><small>%s</small></th>' % (next(c['slug'] for c in D.CASES if c['id'] == v['cases'][0]), v['file'], E(v['label'])) for v in K.VOTES)
+    def row(m):
+        cells = ''
+        for v in K.VOTES:
+            r = v['roll'].get(m[0])
+            role = ' lead' if m[0] in (v['mover'], v['requester']) else ''
+            cells += ('<td class="c c-%s%s" title="%s">%s%s</td>' % (VCLS[r], role, r, {'Aye': 'Yes', 'Nay': 'No', 'Abstain': 'Abst.', 'Absent': 'Absent'}[r], ' *' if role else '')) if r else '<td class="c c-na">&middot;</td>'
+        return '<tr><th scope="row"><a href="#%s">%s</a><small>%s%s</small></th>%s</tr>' % (m[0], E(m[1]), E(m[2]), ', former' if m[4] == 'former' else '', cells)
+    body = """<section class="hero hero-sm"><div class="wrap"><p class="kick">Prince George's County</p><h1>The County Council</h1>
+<p class="lead">Eleven members: nine districts and two at-large seats. See who represents your area, who asked for the money moves in these cases, who moved them and how every member voted.</p></div></section>
+<div class="wrap">
+<nav class="jump" aria-label="Members"><p class="small">Jump to a member</p><div class="jumprow">%s</div></nav>
+<h2>Current members</h2><div class="mgrid">%s</div>
+<h2>Former members</h2><p class="small">Members who voted on the decisions in these cases and have since left the Council.</p><div class="mgrid">%s</div>
+<h2 id="matrix">Who voted how</h2>
+<p>Every key vote in these cases, final roll call. <b>*</b> means the member requested or moved it. A yes vote is not wrongdoing. A dot means the member was not on the Council for that vote.</p>
+<div class="tablewrap matrix"><table><thead><tr><th scope="col">Member</th>%s</tr></thead><tbody>%s%s</tbody></table></div>
+<p class="small">Source: <a href="%s" target="_blank" rel="noopener">Prince George's County Legistar</a> roll calls (final adoption or enactment). Districts and communities: each member's page on <a href="%s" target="_blank" rel="noopener">pgccouncil.us</a>. Photos: pgccouncil.us.</p>
+</div>""" % (''.join('<a href="#%s">%s</a>' % (m[0], face(m[0])) for m in K.MEMBERS), ''.join(card(m) for m in cur), ''.join(card(m) for m in old),
+             head, ''.join(row(m) for m in cur), ''.join(row(m) for m in old), K.LEGISTAR, K.COUNCIL_SRC)
+    write('/pg-county/council/', page('/pg-county/council/', "Prince George's County Council", body, "Every Prince George's County Council member, the communities they represent, and how they voted on the money in these cases.",
+                                      [('Home', '/'), ("Prince George's County", '/pg-county/'), ('Council', None)], '/pg-county/council/'))
+
+
 def notfound():
     body = '<section class="hero hero-sm"><div class="wrap"><h1>Page not found</h1><p class="lead">That page moved or never existed.</p><a class="btn btn-gold" href="/">Go to the home page</a></div></section>'
     write('/404.html', page('/404.html', 'Page not found', body))
@@ -373,12 +458,14 @@ def notfound():
 def assets():
     os.makedirs(OUT + '/assets', exist_ok=True)
     os.makedirs(OUT + '/files', exist_ok=True)
+    os.makedirs(OUT + '/assets/council', exist_ok=True)
+    for f in os.listdir(os.path.join(HERE, 'photos')): shutil.copy(os.path.join(HERE, 'photos', f), OUT + '/assets/council/' + f)
     shutil.copy(os.path.join(HERE, 'site.css'), OUT + '/assets/site.css')
     shutil.copy(os.path.join(HERE, 'site.js'), OUT + '/assets/site.js')
     shutil.copy(os.path.join(HERE, 'anton-latin-400-normal.woff'), OUT + '/assets/anton.woff')
     open(OUT + '/assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111"/><rect x="5" y="5" width="11" height="11" fill="#F2B705"/><rect x="16" y="5" width="11" height="11" fill="#C8102E"/><rect x="5" y="16" width="11" height="11" fill="#C8102E"/><rect x="16" y="16" width="11" height="11" fill="#F2B705"/></svg>')
     if os.path.exists(PDF_SRC): shutil.copy(PDF_SRC, OUT + '/files/' + PDF_NAME)
-    urls = ['/', '/pg-county/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
+    urls = ['/', '/pg-county/', '/pg-county/council/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
     open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>%s%s</loc></url>' % (SITE, u) for u in urls) + '</urlset>')
     open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
     open(OUT + '/CNAME', 'w').write('marylandwatch.org\n')
@@ -389,6 +476,6 @@ def assets():
 if __name__ == '__main__':
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
-    assets(); home(); county(); learn(); act(); about(); notfound()
+    assets(); home(); county(); council_page(); learn(); act(); about(); notfound()
     for i, c in enumerate(D.CASES): case_page(i, c)
     print('built', sum(len(f) for _, _, f in os.walk(OUT)), 'files')
