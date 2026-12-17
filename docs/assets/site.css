@@ -179,3 +179,4 @@ body{font-size:11pt;color:#000}.hero{background:#fff;color:#000;padding:0}.hero:
 .mapinfo .amt{font-family:var(--display);font-size:30px;margin-right:8px}
 @media print{.mapwrap{overflow:visible}.mapinfo{display:none}.mmap{min-width:0}}
 #map{margin-top:28px}.mmap .node text{font-size:16px}.mmap .elab text{font-size:14px}
+.mmap .edge path.hit{stroke:transparent!important;stroke-width:22!important;stroke-dasharray:none!important}

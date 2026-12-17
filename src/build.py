@@ -319,14 +319,18 @@ def map_html(cid):
                      'src': [[D.LABEL.get(r, r), D.L[r]] for r in refs], 'go': anchor})
         lab = ('<g class="elab"><rect x="%.0f" y="%.0f" width="%d" height="22" rx="11"/><text x="%.0f" y="%.0f">%s</text></g>' % (
             mx - (len(amt) * 4.6 + 10), my - 11, int(len(amt) * 9.2 + 20), mx, my + 5, E(amt))) if (amt and not same) else ''
-        svg_e += '<g class="edge e-%s" tabindex="0" role="button" data-i="%d" aria-label="%s"><path d="%s" marker-end="url(#ah-%s)"/>%s</g>' % (
-            st, i, E('%s to %s, %s, %s' % (nodes[a][0], nodes[b][0], amt or '', STAT[st][0])), d, st, lab)
+        svg_e += '<g class="edge e-%s" tabindex="0" role="button" data-i="%d" aria-label="%s"><path class="hit" d="%s"/><path d="%s" marker-end="url(#ah-%s)"/>%s</g>' % (
+            st, i, E('%s to %s, %s, %s' % (nodes[a][0], nodes[b][0], amt or '', STAT[st][0])), d, d, st, lab)
     for k, (lab, col, kind) in nodes.items():
         x, y, h, lines = pos[k]
         ins = [(i, e) for i, e in enumerate(edges) if e[1] == k or e[0] == k]
-        notes = '; '.join(STAT[e[3]][0] + (' ' + e[2] if e[2] else '') for i, e in ins)
+        inc = [e for e in edges if e[1] == k] or [e for e in edges if e[0] == k]
+        rs = []
+        for e in inc:
+            for r in e[5]:
+                if r not in rs: rs.append(r)
         info.append({'t': lab, 'amt': '', 'st': {'src': 'Where the money came from', 'plan': 'Decision or plan', 'org': 'Who got it', 'out': 'What happened'}[kind], 'sd': '',
-                     'note': 'Connected lines: ' + notes, 'src': [], 'go': 'show'})
+                     'note': ' '.join(e[4] for e in inc), 'src': [[D.LABEL.get(r, r), D.L[r]] for r in rs], 'go': inc[0][6] if inc else 'show'})
         tx = ''.join('<tspan x="%d" dy="%d">%s</tspan>' % (x + 12, 20 if j else 0, E(l)) for j, l in enumerate(lines))
         svg_n += '<g class="node n-%s" tabindex="0" role="button" data-i="%d" aria-label="%s"><rect x="%d" y="%d" width="%d" height="%d" rx="10"/><text x="%d" y="%d">%s</text></g>' % (
             kind, len(info) - 1, E(lab), x, y, NW, h, x + 12, y + 27, tx)
