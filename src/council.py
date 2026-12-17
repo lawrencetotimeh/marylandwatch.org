@@ -13,7 +13,7 @@ MEMBERS = [
   ['Adelphi', 'Beltsville', 'Calverton', 'North College Park', 'Laurel', 'Montpelier', 'South Laurel', 'West Laurel', 'Vansville']),
  ('ramirez', 'Victor Ramirez', 'District 2', 2, 'current', 'Took office December 2026.', 'https://pgccouncil.us/1185/District-2---Ramirez',
   ['Adelphi', 'Avondale', 'Brentwood', 'Carole Highlands', 'Chillum', 'Green Meadows', 'Hyattsville', 'Langley Park', 'Lewisdale', 'Mount Rainier', 'North Brentwood']),
- ('olson', 'Eric C. Olson', 'District 3', 3, 'current', '', 'https://pgccouncil.us/161/District-3---Olson',
+ ('olson', 'Eric C. Olson', 'District 3', 3, 'current', 'Council Chair for 2027 (Council elected its chair Dec. 8, 2026).', 'https://pgccouncil.us/161/District-3---Olson',
   ['Beacon Heights', 'Berwyn Heights', 'College Park Estates', 'College Park', 'East Pines', 'Glenridge', 'Landover Hills', 'Lanham', 'New Carrollton', 'Riverdale Heights and Hills', 'Riverdale Park', 'Seabrook', 'Templeton Knolls', 'University Park', 'West Lanham Hills', 'Woodlawn']),
  ('adams', 'Timothy J. Adams', 'District 4', 4, 'current', '', 'https://pgccouncil.us/254/District-4---Adams',
   ['Bowie', 'Glenn Dale', 'Greenbelt', 'Westchester Park', 'parts of Lanham-Seabrook', 'parts of Upper Marlboro']),
