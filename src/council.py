@@ -35,7 +35,7 @@ MEMBERS = [
  ('hawkins', 'Calvin S. Hawkins', 'At-large', None, 'former', 'Former at-large member.', None, []),
 ]
 MEM = {m[0]: m for m in MEMBERS}
-PHOTO = {m[0] for m in MEMBERS} - {'hawkins'}
+PHOTO = {m[0] for m in MEMBERS}
 NAME2KEY = {'Calvin S. Hawkins': 'hawkins', 'Edward P. Burroughs': 'burroughs', 'Eric C. Olson': 'olson', 'Ingrid S. Watson': 'watson',
             'Jolene Ivey': 'ivey', 'Krystal Oriadha': 'oriadha', 'Sydney J. Harrison': 'harrison', 'Thomas E. Dernoga': 'dernoga',
             'Wala Blegay': 'blegay', 'Wanika Fisher': 'fisher', 'Shayla Adams-Stafford': 'adams-stafford', 'Danielle I. Hunter': 'hunter',
