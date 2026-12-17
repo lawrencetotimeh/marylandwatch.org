@@ -135,7 +135,6 @@ case(id='PG-01', slug='edward-charles-foundation',
              'Then-Council Chair Krystal Oriadha, Oct. 13, 2026: no finding of wrongdoing by the Council or the organization; she called for a clear, public accounting.',
              'The foundation said it supports a thorough review and will keep cooperating (The Banner, Dec. 4, 2026).'],
  links=['pay26','cr019','ce1013','ce1204','fox1214','nbc1215','mm1023','chair1013','mou26','nbc0918','nbc1001','nbc1116','banner1204','banner1208','afro'],
- drive=[],
 )
 
 case(id='PG-02', slug='cr-001-2026-project-charges',
@@ -168,7 +167,6 @@ case(id='PG-02', slug='cr-001-2026-project-charges',
  their_side=['CR-001-2026 fiscal note: the transfer lets the Council "take advantage of recreation programming opportunities that were not available at the time of allocation."',
              'News reports say the Dec. 11, 2026 compliance review (see PG-01) found no reportable findings on how the foundation\'s awards were made (NBC4, FOX 5).'],
  links=['legistar','nbc0918','nbc1001'],
- drive=[],
 )
 
 case(id='PG-03', slug='joans-house',
@@ -201,7 +199,6 @@ case(id='PG-03', slug='joans-house',
              'Joan\'s House told 7News it welcomes transparency and an independent review (WJLA).',
              'Councilmember Burroughs and then-Chair Oriadha called the audit demands politically motivated (WUSA9, Oct. 14, 2026).'],
  links=['pay24','pay25','pay26','cr005','pp_joans','nd24','nd25','sag'],
- drive=[],
  table2=('Council award lists vs county payments (our math from the documents)', ['Fiscal year','Award list','Awarded','Paid in county data'],
   [('FY2023','Non-Departmental + District 8','$304,500','No payment found'),('FY2024','Non-Departmental','$300,000','$300,000 (FY2024)'),('FY2024','District 8','$100,000','No matching payment'),
    ('FY2025','Non-Departmental','$505,000','$457,000 (FY2026)'),('FY2025','District 8','$47,000','$47,000 (FY2026)'),('Total','','$1,256,500','$804,000')]),
@@ -237,7 +234,6 @@ case(id='PG-04', slug='second-district-cdc',
              'The 2024 return says the books were audited by an independent accountant.',
              'A group with no staff can run programs through contractors or partners; records would show it.'],
  links=['pay25','pay26','cr005','cr019','cr060a','pp_2dcdc','news25','news26','wtop'],
- drive=[],
 )
 
 case(id='PG-05', slug='cr-060-victory-church',
@@ -274,7 +270,6 @@ case(id='PG-05', slug='cr-060-victory-church',
              'Council staff said on June 9, 2026 that the Local Development Council reviewed and commented on the plan May 26 (Council video; no posted minutes for that date found).',
              'The church\'s Council grants fund its A.R.K. community project (food, household essentials, domestic violence stabilization, outreach, legal help).'],
  links=['cr060a','cr060s','cr060t','ldcmay','ldcjul','pay25','pay26','nd25','nd26','sdat'],
- drive=[],
 )
 
 case(id='PG-06', slug='adullam',
@@ -297,7 +292,6 @@ case(id='PG-06', slug='adullam',
  questions=[('What did the $3 million pay for?', 'omb'), ('Why did the Council office pay a church $15,000 for supplies?', 'council')],
  their_side=['No public statement found. Maryland Watch has not asked.'],
  links=['pay26','cr019','cr060a','sdat'],
- drive=[],
 )
 
 case(id='PG-07', slug='everfourward-discretionary',
@@ -323,7 +317,6 @@ case(id='PG-07', slug='everfourward-discretionary',
  questions=[('Who recommended and approved the $1 million?', 'law'), ('Who were the "disqualified persons" paid $157,930?', 'law'), ('Why is the District 8 FY2026 list not posted?', 'council')],
  their_side=['No public statement found. Maryland Watch has not asked.'],
  links=['pay26','pp_everf','nd26','sag'],
- drive=[],
 )
 
 case(id='PG-08', slug='damascus-house',
@@ -345,7 +338,6 @@ case(id='PG-08', slug='damascus-house',
  questions=[('Were the 2023 findings fixed? Where is the record?', 'council'), ('Did the Health Department know about the audit?', 'health')],
  their_side=['The audit notes the Executive Director gave auditors some records after the draft and reported adding five independent board members; auditors could not confirm all of it.', 'Maryland Watch has not asked Damascus House for comment.'],
  links=['aud9120','pay26','audits'],
- drive=[],
 )
 
 case(id='PG-09', slug='stop-funding-audits',
@@ -366,7 +358,6 @@ case(id='PG-09', slug='stop-funding-audits',
  questions=[('How much of the $2.87 million was recovered?', 'council'), ('Why were SEED and Denney House paid after the audits?', 'housing')],
  their_side=['Maryland Watch has not asked the audit office or the agencies.'],
  links=['audits','aud15425','aud14139','aud12934','aud13317','aud12892','aud12891','aud9656','aud9120','aud9895','aud8046','aud8023','aud8013','aud8011','aud8009','aud6919','aud6672','aud457','pay26'],
- drive=[],
  table=[('Judge Me Now Literacy & STEAM Resources','Aug 2026','$341,249','aud15425'),('The Better Family','Feb 2026','$68,500','aud14139'),('Sowing Empowerment and Economic Development','Apr 2025','$154,000','aud12934'),('Project Bright Future Mentoring Program','Apr 2025','$35,000','aud13317'),('Operation Earnie\'s Plate','Apr 2025','$140,500','aud12892'),('The Denney House','Apr 2025','$279,165','aud12891'),('4Ever Unified','Jun 2023','$35,327','aud9656'),('Damascus House Community Development','May 2023','$89,810','aud9120'),('Children and Parent Resource Group','2023','$100,000','aud9895'),('Still I Rise','Feb 2023','$1,200,000','aud8046'),('Educare Resource Center','Jan 2023','$70,000','aud8023'),('Milton Matthews Foundation','Jan 2023','$35,000','aud8013'),('Cook Healthy Eat Fresh','Jan 2023','$50,000','aud8011'),('Alliance for Innovation in Education','Jan 2023','$123,000','aud8009'),('Minority Access','Sep 2021','$65,000','aud6919'),('The Home of New Beginnings','Jun 2021','$75,000','aud6672'),('The Believers Worship Center / See the Other Side','Feb 2013','$8,500','aud457')],
 )
 
@@ -391,7 +382,6 @@ case(id='PG-10', slug='arpa-shift-to-salaries',
  questions=[('Which cancelled ARPA programs were finished with county money, and which ended?', 'omb'), ('What covers the $41.8 million not in CB-022-2025?', 'omb')],
  their_side=['The county says the move was made to meet the federal obligation deadline and that agencies would finish remaining ARPA projects with General Fund money (Office of Management and Budget, FY2026 budget review).'],
  links=['arpa_page','arpa_rp25','arpa_pe13','arpa_treas','omb_fy26','appxb','oit_memo'],
- drive=[],
 )
 
 case(id='PG-11', slug='fall-2025-parks-money-moves',
@@ -423,7 +413,6 @@ case(id='PG-11', slug='fall-2025-parks-money-moves',
             ('Why were Nu Momish, Diplomatic Perspective and The Heights CDC cut?', 'council')],
  their_side=['The Council says CR-101-2025 addresses capital needs in the southern part of the county (Agenda Item Summary).', 'The Council says CR-102-2025 takes advantage of opportunities identified after the budget was adopted (Agenda Item Summary).', 'OMB says CR-130-2025 has no net budget impact (fiscal statement).'],
  links=['cr101s','cr102s','cb098s','cr130s','cr130o'],
- drive=[],
 )
 
 SYSTEM = [
