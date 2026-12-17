@@ -80,7 +80,7 @@ def src(ref):
     url = D.L.get(ref)
     if not url: return ''
     label = D.LABEL.get(ref, ref)
-    return '<a class="src" href="%s" target="_blank" rel="noopener">%s<span class="vh"> (opens source)</span></a>' % (E(url), E(label))
+    return '<a class="src" href="%s" target="_blank" rel="noopener noreferrer">%s<span class="vh"> (opens source)</span></a>' % (E(url), E(label))
 
 def contact(k):
     c = D.C.get(k)
@@ -125,11 +125,11 @@ def vote_block(v):
     roll = ''.join('<li class="rc rc-%s">%s<a class="rn" href="/pg-county/council/#%s">%s</a><span class="rv">%s</span></li>' % (VCLS[r], face(key), key, E(K.MEM[key][1]), r)
                    for key, r in sorted(v['roll'].items(), key=lambda kv: ('Aye', 'Nay', 'Abstain', 'Absent').index(kv[1])))
     req = who(v['requester']) if v['requester'] in K.MEM else E(v['requester'])
-    return """<div class="vote"><div class="vhead"><a class="vfile" href="%s" target="_blank" rel="noopener">%s</a><span class="vdate">%s %s</span></div>
+    return """<div class="vote"><div class="vhead"><a class="vfile" href="%s" target="_blank" rel="noopener noreferrer">%s</a><span class="vdate">%s %s</span></div>
 <h3>%s</h3><p>%s</p>%s
 <div class="leads"><div><small>Requested by</small>%s</div><div><small>Moved by</small>%s</div><div><small>Seconded by</small>%s</div></div>
 <p class="tl"><b>Final vote:</b> %s</p><ul class="roll">%s</ul>
-<p class="small">Source: <a href="%s" target="_blank" rel="noopener">Prince George's County Legistar</a>, %s roll call.</p></div>""" % (
+<p class="small">Source: <a href="%s" target="_blank" rel="noopener noreferrer">Prince George's County Legistar</a>, %s roll call.</p></div>""" % (
         K.LEGISTAR, v['file'], E(v['action'].capitalize()), E(v['date']), E(v['label']), E(v['what']), home, req, who(v['mover']), who(v['seconder']), tl, roll, K.LEGISTAR, E(v['action']))
 
 DL_HREF = FORM_URL or '/files/' + PDF_NAME
@@ -145,7 +145,7 @@ def page(path, title, body, desc='', crumbs=None, active=''):
     navh = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in nav)
     full_title = (title + ' | Maryland Watch') if title != 'Maryland Watch' else 'Maryland Watch: follow the money in Maryland counties'
     return '''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title><meta name="description" content="%s">
 <meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">
 <meta property="og:url" content="%s%s"><meta name="theme-color" content="#111111">
@@ -491,7 +491,7 @@ def act():
 <div class="letter"><pre id="L-gen">%s</pre><div class="lbtns"><button class="btn btn-dark copy" data-target="L-gen">Copy the letter</button></div></div>
 <h2>2. Track the clock</h2><ol class="timeline"><li><b>Day 10 (working days)</b> The agency should tell you if it needs more time.</li>
 <li><b>Day 30</b> The answer is due. No answer? Send a short follow-up citing your original date.</li>
-<li><b>Day 45</b> Still nothing? Contact Maryland's Public Access Ombudsman, free: 410-576-6560, <a href="https://piaombuds.maryland.gov/" target="_blank" rel="noopener">piaombuds.maryland.gov</a>.</li></ol>
+<li><b>Day 45</b> Still nothing? Contact Maryland's Public Access Ombudsman, free: 410-576-6560, <a href="https://piaombuds.maryland.gov/" target="_blank" rel="noopener noreferrer">piaombuds.maryland.gov</a>.</li></ol>
 <h2>3. Where to send it</h2><div class="tablewrap"><table><thead><tr><th scope="col">Office</th><th scope="col">Contact</th></tr></thead><tbody>%s</tbody></table></div>
 <h2 id="volunteer">4. Help build your county's file</h2>
 <p>Maryland Watch grows one county at a time. If you live in Maryland and want to help track your county's money, email <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a> with your ZIP code.</p>
@@ -554,16 +554,16 @@ def council_page():
         key, name, seat, dist, status, note, url, comm = m
         rec, led = K.member_record(key)
         voted = sum(rec.values())
-        bar = ''.join('<span class="seg seg-%s" style="flex:%d" title="%s: %d"></span>' % (VCLS[x], rec[x], x, rec[x]) for x in ('Aye', 'Nay', 'Abstain', 'Absent') if rec[x])
+        bar = ''.join('<span class="seg seg-%s f%d" title="%s: %d"></span>' % (VCLS[x], min(rec[x], 60), x, rec[x]) for x in ('Aye', 'Nay', 'Abstain', 'Absent') if rec[x])
         nums = ' '.join('<span class="n-%s"><b>%d</b> %s</span>' % (VCLS[x], rec[x], x.lower()) for x in ('Aye', 'Nay', 'Abstain', 'Absent'))
         comm_h = ('<p class="comm"><b>Covers:</b> %s</p>' % E(', '.join(comm))) if comm else ('<p class="comm small">Communities not listed on the Council\'s page for this district.</p>' if status == 'current' else '')
         ledh = ''.join('<li><a href="/pg-county/%s/#votes">%s</a>: %s</li>' % (next(c['slug'] for c in D.CASES if c['id'] == v['cases'][0]), v['file'], ', '.join(r)) for v, r in led)
         votes_h = ('<div class="rec"><p class="small">On the %d key votes in these cases (%d while in office):</p><div class="bar">%s</div><p class="nums">%s</p></div>' % (len(K.VOTES), voted, bar, nums)) if voted else '<p class="small">Not on the Council for these key votes.</p>'
         return """<article class="mcard" id="%s"><div class="mtop">%s<div><p class="seat">%s%s</p><h3>%s</h3>%s</div></div>%s%s%s%s</article>""" % (
-            key, face(key, 'lg'), E(seat), ' <span class="former">Former</span>' if status == 'former' else '', ('<a href="%s" target="_blank" rel="noopener">%s<span class="vh"> (official Council page)</span></a>' % (url, E(name))) if url else E(name),
+            key, face(key, 'lg'), E(seat), ' <span class="former">Former</span>' if status == 'former' else '', ('<a href="%s" target="_blank" rel="noopener noreferrer">%s<span class="vh"> (official Council page)</span></a>' % (url, E(name))) if url else E(name),
             ('<p class="small">%s</p>' % E(note)) if note else '', comm_h, votes_h,
             ('<div class="led"><p><b>Led or moved:</b></p><ul>%s</ul></div>' % ledh) if ledh else '',
-            ('<p class="small"><a href="%s" target="_blank" rel="noopener">Council page</a> &middot; Photo: pgccouncil.us</p>' % url) if url else ('<p class="small">Photo: pgccouncil.us</p>' if key in K.PHOTO else ''))
+            ('<p class="small"><a href="%s" target="_blank" rel="noopener noreferrer">Council page</a> &middot; Photo: pgccouncil.us</p>' % url) if url else ('<p class="small">Photo: pgccouncil.us</p>' if key in K.PHOTO else ''))
     cur = [m for m in K.MEMBERS if m[4] == 'current']
     old = [m for m in K.MEMBERS if m[4] == 'former']
     head = ''.join('<th scope="col"><a href="/pg-county/%s/#votes">%s</a><small>%s</small></th>' % (next(c['slug'] for c in D.CASES if c['id'] == v['cases'][0]), v['file'], E(v['label'])) for v in K.VOTES)
@@ -583,7 +583,7 @@ def council_page():
 <h2 id="matrix">Who voted how</h2>
 <p>Every key vote in these cases, final roll call. <b>*</b> means the member requested or moved it. A yes vote is not wrongdoing. A dot means the member was not on the Council for that vote.</p>
 <div class="tablewrap matrix"><table><thead><tr><th scope="col">Member</th>%s</tr></thead><tbody>%s%s</tbody></table></div>
-<p class="small">Source: <a href="%s" target="_blank" rel="noopener">Prince George's County Legistar</a> roll calls (final adoption or enactment). Districts and communities: each member's page on <a href="%s" target="_blank" rel="noopener">pgccouncil.us</a>. Photos: pgccouncil.us.</p>
+<p class="small">Source: <a href="%s" target="_blank" rel="noopener noreferrer">Prince George's County Legistar</a> roll calls (final adoption or enactment). Districts and communities: each member's page on <a href="%s" target="_blank" rel="noopener noreferrer">pgccouncil.us</a>. Photos: pgccouncil.us.</p>
 </div>""" % (''.join('<a href="#%s">%s</a>' % (m[0], face(m[0])) for m in K.MEMBERS), ''.join(card(m) for m in cur), ''.join(card(m) for m in old),
              head, ''.join(row(m) for m in cur), ''.join(row(m) for m in old), K.LEGISTAR, K.COUNCIL_SRC)
     write('/pg-county/council/', page('/pg-county/council/', "Prince George's County Council", body, "Every Prince George's County Council member, the communities they represent, and how they voted on the money in these cases.",
@@ -610,6 +610,8 @@ def assets():
     open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
     open(OUT + '/CNAME', 'w').write('marylandwatch.org\n')
     open(OUT + '/.nojekyll', 'w').write('')
+    os.makedirs(OUT + '/.well-known', exist_ok=True)
+    open(OUT + '/.well-known/security.txt', 'w').write('Contact: mailto:MarylandWatch@proton.me\nExpires: 2027-12-31T23:59:00.000Z\nPreferred-Languages: en\nCanonical: https://marylandwatch.org/.well-known/security.txt\n')
     allp = list(csv.DictReader(open(os.path.join(HERE, 'data', 'payments.csv'))))
     shutil.copy(os.path.join(HERE, 'data', 'payments.csv'), OUT + '/files/pg-county-payments-cited.csv')
     for cid in sorted(set(r['case'] for r in allp)):

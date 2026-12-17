@@ -22,11 +22,12 @@ var oq=$('#oq');if(oq)oq.addEventListener('input',function(){var t=oq.value.toLo
 // money map
 $$('.mmap').forEach(function(svg){var sec=svg.closest('section');var data=JSON.parse(sec.querySelector('.mapdata').textContent);var box=sec.querySelector('.mapinfo');
  var GO={show:'What the records show',flags:'Red flags',records:'Records that would settle it',votes:'The votes',timeline:'Timeline'};
- function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+ function esc(t){var d=document.createElement('div');d.textContent=String(t==null?'':t);return d.innerHTML.replace(/"/g,'&quot;')}
+ function safe(u){return /^https:\/\//.test(u)?u:'#'}
  function pick(el){$$('.sel',svg).forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');var d=data[+el.dataset.i];
   var h='<h3>'+esc(d.t)+'</h3><p>'+(d.amt?'<span class="amt">'+esc(d.amt)+'</span>':'')+'<span class="st">'+esc(d.st)+'</span>'+esc(d.sd)+'</p><p>'+esc(d.note)+'</p>';
-  if(d.src.length)h+='<p>'+d.src.map(function(s){return '<a class="src" href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join(' ')+'</p>';
-  h+='<p><a href="#'+d.go+'">Go to: '+(GO[d.go]||'details')+'</a></p>';box.innerHTML=h}
+  if(d.src.length)h+='<p>'+d.src.map(function(s){return '<a class="src" href="'+esc(safe(s[1]))+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+'</a>'}).join(' ')+'</p>';
+  if(GO[d.go])h+='<p><a href="#'+d.go+'">Go to: '+GO[d.go]+'</a></p>';box.innerHTML=h}
  $$('.node,.edge',svg).forEach(function(el){el.addEventListener('click',function(){pick(el)});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el)}})});
 });
 // copy letter
