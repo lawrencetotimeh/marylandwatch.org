@@ -117,7 +117,7 @@ def vote_block(v):
     md = K.MEM.get(v['mover'])
     if v['district'] and md and md[3] == v['district']:
         home = '<p class="flagline">Moved by the council member who represents District %d, where this money was aimed.</p>' % v['district']
-    roll = ''.join('<li class="rc rc-%s">%s<span class="rn">%s</span><span class="rv">%s</span></li>' % (VCLS[r], face(key), E(K.MEM[key][1]), r)
+    roll = ''.join('<li class="rc rc-%s">%s<a class="rn" href="/pg-county/council/#%s">%s</a><span class="rv">%s</span></li>' % (VCLS[r], face(key), key, E(K.MEM[key][1]), r)
                    for key, r in sorted(v['roll'].items(), key=lambda kv: ('Aye', 'Nay', 'Abstain', 'Absent').index(kv[1])))
     req = who(v['requester']) if v['requester'] in K.MEM else E(v['requester'])
     return """<div class="vote"><div class="vhead"><a class="vfile" href="%s" target="_blank" rel="noopener">%s</a><span class="vdate">%s %s</span></div>
@@ -422,7 +422,7 @@ def council_page():
         ledh = ''.join('<li><a href="/pg-county/%s/#votes">%s</a>: %s</li>' % (next(c['slug'] for c in D.CASES if c['id'] == v['cases'][0]), v['file'], ', '.join(r)) for v, r in led)
         votes_h = ('<div class="rec"><p class="small">On the %d key votes in these cases (%d while in office):</p><div class="bar">%s</div><p class="nums">%s</p></div>' % (len(K.VOTES), voted, bar, nums)) if voted else '<p class="small">Not on the Council for these key votes.</p>'
         return """<article class="mcard" id="%s"><div class="mtop">%s<div><p class="seat">%s%s</p><h3>%s</h3>%s</div></div>%s%s%s%s</article>""" % (
-            key, face(key, 'lg'), E(seat), ' <span class="former">Former</span>' if status == 'former' else '', E(name),
+            key, face(key, 'lg'), E(seat), ' <span class="former">Former</span>' if status == 'former' else '', ('<a href="%s" target="_blank" rel="noopener">%s<span class="vh"> (official Council page)</span></a>' % (url, E(name))) if url else E(name),
             ('<p class="small">%s</p>' % E(note)) if note else '', comm_h, votes_h,
             ('<div class="led"><p><b>Led or moved:</b></p><ul>%s</ul></div>' % ledh) if ledh else '',
             ('<p class="small"><a href="%s" target="_blank" rel="noopener">Council page</a> &middot; Photo: pgccouncil.us</p>' % url) if url else ('<p class="small">Photo: pgccouncil.us</p>' if key in K.PHOTO else ''))

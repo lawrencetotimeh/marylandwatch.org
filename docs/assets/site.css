@@ -141,3 +141,5 @@ body{font-size:11pt;color:#000}.hero{background:#fff;color:#000;padding:0}.hero:
 .c-aye{background:#E3F1E7;color:var(--v)}.c-nay{background:#FBE1E5;color:var(--red-d)}.c-abs{background:#F6EBD8;color:var(--m)}.c-out{color:#6b6b6b}.c-na{color:#bbb}
 .c.lead{outline:3px solid var(--ink);outline-offset:-3px}
 @media print{.mcard{box-shadow:none;break-inside:avoid}.vote{break-inside:avoid}.jump{display:none}}
+.mtop h3 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}.mtop h3 a:hover{color:var(--red-d)}
+.rc a.rn{color:var(--ink);text-decoration:none}.rc a.rn:hover{text-decoration:underline}
