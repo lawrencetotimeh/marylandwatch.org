@@ -7,6 +7,7 @@ import council as K
 import offices as O
 import flows as F
 import recon as RC
+import plain as PL
 import csv
 import textwrap
 import hashlib
@@ -228,6 +229,7 @@ def county():
 <h3><a href="/pg-county/%s/">%s</a></h3>
 <p class="big">%s %s</p>
 <p class="hit">%s</p>
+<p class="statusline">Status: OPEN. Not cleared.</p>
 <dl class="meta"><div><dt>Open since</dt><dd>%s</dd></div><div><dt>Red flags</dt><dd>%d</dd></div><div><dt>Money aimed at</dt><dd>%s</dd></div><div><dt>Council votes</dt><dd>%s</dd></div><div><dt>Who can answer</dt><dd>%s</dd></div></dl>
 <a class="btn btn-dark" href="/pg-county/%s/">Open the case</a></article>''' % (
             E(POT[c['id']]), E((c['title'] + ' ' + c['who'] + ' ' + c['hit']).lower()), c['dollars'], c['id'], E(POT[c['id']]),
@@ -277,6 +279,12 @@ STAT = {'paid': ('Paid', 'County data or an official statement shows this money 
         'cut': ('Cut', 'Removed from a budget line.'),
         'unknown': ('No public record', 'No public record shows what happened. This is the gap.')}
 
+def plain_html(cid):
+    if cid not in PL.PLAIN: return ''
+    a, b = PL.PLAIN[cid]
+    return ('<section class="plainbox" aria-label="In plain words"><p class="kick">In plain words</p><p class="pw">%s</p>'
+            '<p class="pw"><b>Why it got flagged:</b> %s</p></section>\n') % (E(a), E(b))
+
 def timeline_html(cid):
     ev = F.TL.get(cid)
     if not ev: return ''
@@ -285,7 +293,13 @@ def timeline_html(cid):
     for iso, shown, text, lab, refs in dated + open_:
         li += '<li class="%s"><span class="tdate">%s</span><div>%s %s <span class="srcs">%s</span></div></li>' % (
             'topen' if not iso else '', E(shown), tag(lab), E(text), ' '.join(src(r) for r in refs))
-    return '<section id="timeline"><h2>Timeline</h2><ol class="tline">%s</ol></section>' % li
+    c = next(x for x in D.CASES if x['id'] == cid)
+    need = '; '.join(r[0] for r in c['records'][:3])
+    li += ('<li class="topen tnow"><span class="tdate">Now: open</span><div><b>This timeline is not complete.</b> '
+           'Still waiting on: %s. Until a spending audit, grant report or other paperwork shows how the money was used, '
+           'this case is not cleared. <a href="#records">Records that would settle it</a></div></li>') % E(need)
+    return ('<section id="timeline"><h2>Timeline</h2><p class="small">Every timeline stays open until the paperwork is public.</p>'
+            '<ol class="tline">%s</ol></section>') % li
 
 def wrap(t, n=24):
     return textwrap.wrap(t, n) or ['']
@@ -402,6 +416,7 @@ def case_page(i, c):
 <aside class="toc" aria-label="On this page"><p class="kick">On this page</p><ol>%s</ol>
 <p class="small">Open since: <b>%s</b></p></aside>
 <div class="casebody">
+<div class="openbox" role="note"><p class="obh">Status: OPEN. Not cleared.</p><p>Nothing here is treated as fine until paperwork proves it: a spending audit, a grant report, a court, an auditor or a news report that settles it. This is public now. Residents, reporters, Council members and the County Auditor can all ask for these records. <a href="#act">What you can do</a></p></div>
 <section id="show"><h2>What the records show</h2><ul class="ver">%s</ul>%s</section>
 %s%s
 <section id="flags"><h2>Red flags</h2><p class="small">A red flag is a reason to ask, not a finding.</p>%s</section>
@@ -423,7 +438,7 @@ def case_page(i, c):
 %s
 <nav class="pn" aria-label="Other cases">%s%s</nav>
 </div></div>''' % (c['id'], E(POT[c['id']]), E(c['title']), E(c['who']), district_chip(CASE_DISTRICT.get(c['id'])) + ('<p class="ochips"><span>Offices involved:</span> %s</p>' % ' '.join('<a href="/pg-county/offices/#%s">%s</a>' % (k, E(n)) for k, n in O.case_offices(c['id']))), money(c['dollars']), tag(c['dollars_label']), E(c['dollars_note']), E(c['hit']), E(c['title']),
-                    map_html(c['id']), tochtml, SINCE[c['id']], ver, extra, timeline_html(c['id']) + recon_html(c['id']), vsec, flags, rules, right, wrong, recs, qs, their, letters,
+                    plain_html(c['id']) + map_html(c['id']), tochtml, SINCE[c['id']], ver, extra, timeline_html(c['id']) + recon_html(c['id']), vsec, flags, rules, right, wrong, recs, qs, their, letters,
                     ('<section><h2>More documents for this case</h2><ul class="list">%s</ul></section>' % more) if more else '',
                     ('<a href="/pg-county/%s/"><small>Previous</small>%s %s</a>' % (prev['slug'], prev['id'], E(prev['title']))) if prev else '<span></span>',
                     ('<a class="nx" href="/pg-county/%s/"><small>Next</small>%s %s</a>' % (nxt['slug'], nxt['id'], E(nxt['title']))) if nxt else '<span></span>')

@@ -17,14 +17,14 @@ R = {
   ], refs=['legistar']),
  'PG-03': dict(rows=[
    ('FY2024', '', '$900,000 ($600,000 casino + $300,000 community action)', '', ''),
-   ('FY2025', '$2,000,000 (CR-005-2025)', '$2,000,000 casino money', '', 'Matches the plan.'),
+   ('FY2025', '$2,000,000 (CR-005-2025)', '$2,000,000 casino money', '', 'Paid equals the plan. No public report shows how it was spent.'),
    ('FY2026', '$2,000,000 (CR-005-2025); parks line $5M cut to $2M', '$504,000 community action', '', 'No FY2026 casino payment; dropped from CR-019-2026. Parks $2M not shown as paid.'),
    ('Award lists', '$1,256,500 on Council award lists, FY2023 to FY2025', '$804,000 matching Council grant payments', '', '$452,500 difference, unexplained (our math).'),
    ('Total', '', '$3,404,000', '2025 IRS return: $2,412,017 cash at year end', 'No public program reports.'),
   ], refs=['pay24', 'pay25', 'pay26', 'cr005', 'cr019', 'pp_joans']),
  'PG-04': dict(rows=[
    ('FY2024', '', '$440,000 ($100,000 casino + $340,000 community action)', '', 'Before the plans in this case.'),
-   ('FY2025', '$4,250,000 (CR-005-2025)', '$4,250,000', '', 'Matches the plan.'),
+   ('FY2025', '$4,250,000 (CR-005-2025)', '$4,250,000', '', 'Paid equals the plan. No public report shows how it was spent.'),
    ('FY2026', '$4,250,000 (CR-005-2025) or $3,287,150 (CR-019-2026) + $853,700 (CR-060-2026)', '$4,087,150 ($3,287,150 + $800,000)', '', 'Matches neither plan alone. $53,700 less than CR-019 + CR-060 (our math).'),
    ('Total', '', '$8,777,150, FY2024 to FY2026', '', '$94,836 in assistance reported on the 2024 return; the rest has no public record.'),
   ], refs=['pay24', 'pay25', 'pay26', 'cr005', 'cr019', 'cr060a', 'pp_2dcdc']),

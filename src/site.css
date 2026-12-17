@@ -185,3 +185,10 @@ table.recon tbody tr:last-child th,table.recon tbody tr:last-child td{font-weigh
 .dim{color:#777;font-style:italic}
 .dlrow{margin:.8rem 0}
 .f1{flex:1}.f2{flex:2}.f3{flex:3}.f4{flex:4}.f5{flex:5}.f6{flex:6}.f7{flex:7}.f8{flex:8}.f9{flex:9}.f10{flex:10}.f11{flex:11}.f12{flex:12}.f13{flex:13}.f14{flex:14}.f15{flex:15}.f16{flex:16}.f17{flex:17}.f18{flex:18}.f19{flex:19}.f20{flex:20}.f21{flex:21}.f22{flex:22}.f23{flex:23}.f24{flex:24}.f25{flex:25}.f26{flex:26}.f27{flex:27}.f28{flex:28}.f29{flex:29}.f30{flex:30}.f31{flex:31}.f32{flex:32}.f33{flex:33}.f34{flex:34}.f35{flex:35}.f36{flex:36}.f37{flex:37}.f38{flex:38}.f39{flex:39}.f40{flex:40}.f41{flex:41}.f42{flex:42}.f43{flex:43}.f44{flex:44}.f45{flex:45}.f46{flex:46}.f47{flex:47}.f48{flex:48}.f49{flex:49}.f50{flex:50}.f51{flex:51}.f52{flex:52}.f53{flex:53}.f54{flex:54}.f55{flex:55}.f56{flex:56}.f57{flex:57}.f58{flex:58}.f59{flex:59}.f60{flex:60}
+
+.openbox{border:3px solid var(--red);background:#fff5f5;padding:1rem 1.2rem;margin:0 0 1.5rem}
+.openbox .obh{font-family:Anton,Impact,sans-serif;font-size:1.5rem;color:var(--red);margin:0 0 .3rem;letter-spacing:.02em}
+.openbox p{margin:.2rem 0}
+.statusline{font-weight:800;color:var(--red);margin:.4rem 0}
+.tline li.tnow{border-top:2px dashed var(--red);padding-top:.6rem}
+.plainbox{background:#111;color:#fff;padding:1.1rem 1.3rem;margin:0 0 1rem;border-left:8px solid var(--gold,#EAAA00)}.plainbox .kick{color:var(--gold,#EAAA00);margin:0 0 .3rem}.plainbox .pw{font-size:1.2rem;line-height:1.5;margin:.3rem 0}
