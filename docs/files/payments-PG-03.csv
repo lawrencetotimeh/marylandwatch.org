@@ -1,0 +1,8 @@
+case,fiscal_year,payee,agency,amount,description,dataset,dataset_url
+PG-03,FY2024,JOAN'S HOUSE INC,Non-Departmental,500000.00,LOCAL DEVELOPMENT COUNCIL FUNDS,f7ji-kggf,https://data.princegeorgescountymd.gov/resource/f7ji-kggf.json
+PG-03,FY2024,JOAN'S HOUSE INC,Non-Departmental,100000.00,LOCAL DEVELOPMENT COUNCIL FUNDS,f7ji-kggf,https://data.princegeorgescountymd.gov/resource/f7ji-kggf.json
+PG-03,FY2024,JOAN'S HOUSE INC,Non-Departmental,50000.00,COUNCIL COMMUNITY ACTION GRANT,f7ji-kggf,https://data.princegeorgescountymd.gov/resource/f7ji-kggf.json
+PG-03,FY2024,JOAN'S HOUSE INC,Non-Departmental,250000.00,COUNCIL COMMUNITY ACTION GRANT,f7ji-kggf,https://data.princegeorgescountymd.gov/resource/f7ji-kggf.json
+PG-03,FY2025,JOAN'S HOUSE INC,Non-Departmental,2000000.00,LOCAL DEVELOPMENT COUNCIL FUNDS,5aqg-y7tm,https://data.princegeorgescountymd.gov/resource/5aqg-y7tm.json
+PG-03,FY2026,JOAN'S HOUSE INC,Non-Departmental,457000.00,COUNCIL COMMUNITY ACTION GRANT,axtq-y5nt,https://data.princegeorgescountymd.gov/resource/axtq-y5nt.json
+PG-03,FY2026,JOAN'S HOUSE INC,Non-Departmental,47000.00,COUNCIL COMMUNITY ACTION GRANT,axtq-y5nt,https://data.princegeorgescountymd.gov/resource/axtq-y5nt.json

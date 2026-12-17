@@ -1,0 +1,5 @@
+case,fiscal_year,payee,agency,amount,description,dataset,dataset_url
+PG-05,FY2025,GREATER WORKS MINISTRIES,Non-Departmental,632000.00,LOCAL DEVELOPMENT COUNCIL FUNDS,5aqg-y7tm,https://data.princegeorgescountymd.gov/resource/5aqg-y7tm.json
+PG-05,FY2025,GREATER WORKS MINISTRIES,Non-Departmental,100000.00,COUNCIL COMMUNITY ACTION GRANT,5aqg-y7tm,https://data.princegeorgescountymd.gov/resource/5aqg-y7tm.json
+PG-05,FY2026,GREATER WORKS MINISTRIES,Non-Departmental,350000.00,COUNCIL COMMUNITY ACTION GRANT,axtq-y5nt,https://data.princegeorgescountymd.gov/resource/axtq-y5nt.json
+PG-05,FY2026,GREATER WORKS MINISTRIES,Non-Departmental,75000.00,GRANTS & CONTRIBUTIONS,axtq-y5nt,https://data.princegeorgescountymd.gov/resource/axtq-y5nt.json

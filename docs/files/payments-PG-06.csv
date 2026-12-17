@@ -1,0 +1,5 @@
+case,fiscal_year,payee,agency,amount,description,dataset,dataset_url
+PG-06,FY2026,The Adullam Church MD,Non-Departmental,350000.00,COUNCIL COMMUNITY ACTION GRANT,axtq-y5nt,https://data.princegeorgescountymd.gov/resource/axtq-y5nt.json
+PG-06,FY2026,The Adullam Church MD,Prince Georges County Council,160000.00,DISCRETIONARY GRANT AWARDS,axtq-y5nt,https://data.princegeorgescountymd.gov/resource/axtq-y5nt.json
+PG-06,FY2026,The Adullam Church MD,Non-Departmental,2500000.00,LOCAL DEVELOPMENT COUNCIL FUNDS,axtq-y5nt,https://data.princegeorgescountymd.gov/resource/axtq-y5nt.json
+PG-06,FY2026,The Adullam Church MD,Prince Georges County Council,15000.00,OTHER OPERATING SUPPLIES,axtq-y5nt,https://data.princegeorgescountymd.gov/resource/axtq-y5nt.json

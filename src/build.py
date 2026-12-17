@@ -6,6 +6,8 @@ import cases as D
 import council as K
 import offices as O
 import flows as F
+import recon as RC
+import csv
 import textwrap
 import hashlib
 VER = hashlib.md5(open(os.path.join(HERE,'site.css'),'rb').read()+open(os.path.join(HERE,'site.js'),'rb').read()).hexdigest()[:8]
@@ -247,6 +249,7 @@ def county():
 <div class="stat"><span class="n" data-count="%d">%d</span><span>records that would settle them</span></div>
 <div class="stat"><span class="n" data-count="%d">%d</span><span>open questions</span></div>
 </section>
+<section class="wrap"><p class="dlrow"><a class="btn btn-dark" href="/files/pg-county-payments-cited.csv" download>Download every payment we cite (CSV)</a> <span class="small">For auditors and reporters: one row per county payment, with the case, fiscal year, payee, agency, amount, description and the county dataset it came from. Each case page also has a year-by-year money table.</span></p></section>
 <section class="wrap" aria-labelledby="cl"><h2 id="cl">All cases</h2>
 <div class="filters"><label for="q">Search cases</label><input id="q" type="search" placeholder="Name, group or topic" autocomplete="off">
 <div class="chips" role="group" aria-label="Filter by type of money"><button class="chip on" data-pot="all" aria-pressed="true">All</button>%s</div>
@@ -383,7 +386,7 @@ def case_page(i, c):
             ('<a class="btn btn-ghost-dark" href="%s">Open in my email</a>' % E(mailto)) if mailto else '')
     cv = K.case_votes(c['id'])
     vsec = ('<section id="votes"><h2>The votes</h2><p class="small">Who asked for it, who moved it and how every member voted. A yes vote is not wrongdoing.</p>%s</section>' % ''.join(vote_block(v) for v in cv)) if cv else '<section id="votes"><h2>The votes</h2><p>We found no separate Council vote on these specific payments. They came out of grant budgets the Council approves each year.</p></section>'
-    toc = ([('map', 'Follow the money')] if c['id'] in F.MAP else []) + [('show', 'What the records show')] + ([('timeline', 'Timeline')] if c['id'] in F.TL else []) + [('votes', 'The votes'), ('flags', 'Red flags'), ('rules', 'Rules that apply'), ('know', 'How we would know'),
+    toc = ([('map', 'Follow the money')] if c['id'] in F.MAP else []) + [('show', 'What the records show')] + ([('timeline', 'Timeline')] if c['id'] in F.TL else []) + ([('recon', 'The money, year by year')] if c['id'] in RC.R else []) + [('votes', 'The votes'), ('flags', 'Red flags'), ('rules', 'Rules that apply'), ('know', 'How we would know'),
            ('records', 'Records that would settle it'), ('questions', 'Open questions'), ('theirs', 'Their side'), ('act', 'What you can do')]
     tochtml = ''.join('<li><a href="#%s">%s</a></li>' % (a, t) for a, t in toc)
     body = '''
@@ -420,13 +423,35 @@ def case_page(i, c):
 %s
 <nav class="pn" aria-label="Other cases">%s%s</nav>
 </div></div>''' % (c['id'], E(POT[c['id']]), E(c['title']), E(c['who']), district_chip(CASE_DISTRICT.get(c['id'])) + ('<p class="ochips"><span>Offices involved:</span> %s</p>' % ' '.join('<a href="/pg-county/offices/#%s">%s</a>' % (k, E(n)) for k, n in O.case_offices(c['id']))), money(c['dollars']), tag(c['dollars_label']), E(c['dollars_note']), E(c['hit']), E(c['title']),
-                    map_html(c['id']), tochtml, SINCE[c['id']], ver, extra, timeline_html(c['id']), vsec, flags, rules, right, wrong, recs, qs, their, letters,
+                    map_html(c['id']), tochtml, SINCE[c['id']], ver, extra, timeline_html(c['id']) + recon_html(c['id']), vsec, flags, rules, right, wrong, recs, qs, their, letters,
                     ('<section><h2>More documents for this case</h2><ul class="list">%s</ul></section>' % more) if more else '',
                     ('<a href="/pg-county/%s/"><small>Previous</small>%s %s</a>' % (prev['slug'], prev['id'], E(prev['title']))) if prev else '<span></span>',
                     ('<a class="nx" href="/pg-county/%s/"><small>Next</small>%s %s</a>' % (nxt['slug'], nxt['id'], E(nxt['title']))) if nxt else '<span></span>')
     path = '/pg-county/%s/' % c['slug']
     write(path, page(path, c['id'] + ': ' + c['title'], body, c['hit'], [('Home', '/'), ("Prince George's County", '/pg-county/'), (c['id'], None)], '/pg-county/'))
 
+
+def payrows(cid):
+    return [r for r in csv.DictReader(open(os.path.join(HERE, 'data', 'payments.csv'))) if r['case'] == cid]
+
+def recon_html(cid):
+    rc = RC.R.get(cid)
+    if not rc: return ''
+    def cell(j, x):
+        if x: return '<td>%s</td>' % E(x)
+        return '<td><span class="dim">none found</span></td>' if j in (1, 2) else '<td></td>'
+    rows = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (E(r[0]), ''.join(cell(j, x) for j, x in enumerate(r[1:], 1))) for r in rc['rows'])
+    pr = payrows(cid)
+    dl = ''
+    if pr:
+        tot = sum(float(r['amount']) for r in pr)
+        dl = ('<p class="dlrow"><a class="btn btn-dark" href="/files/payments-%s.csv" download>Download the %d payment rows (CSV)</a> '
+              '<span class="small">Rows add up to %s %s. Each row is copied from county payment data and names the dataset it came from.</span></p>') % (cid, len(pr), E('${:,.2f}'.format(tot)), tag('M'))
+    head = ''.join('<th scope="col">%s</th>' % E(h) for h in RC.COLS)
+    return ('<section id="recon"><h2>The money, year by year</h2>'
+            '<p class="small">Planned is not paid. Paid is not proven spent. "None found" means we found no public record for that box. Totals and differences are our math.</p>'
+            '<div class="tablewrap"><table class="recon"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>%s'
+            '<p class="small">Sources: %s</p></section>') % (head, rows, dl, ' '.join(src(r) for r in rc['refs']))
 
 from urllib.parse import quote
 
@@ -585,6 +610,11 @@ def assets():
     open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
     open(OUT + '/CNAME', 'w').write('marylandwatch.org\n')
     open(OUT + '/.nojekyll', 'w').write('')
+    allp = list(csv.DictReader(open(os.path.join(HERE, 'data', 'payments.csv'))))
+    shutil.copy(os.path.join(HERE, 'data', 'payments.csv'), OUT + '/files/pg-county-payments-cited.csv')
+    for cid in sorted(set(r['case'] for r in allp)):
+        with open(OUT + '/files/payments-%s.csv' % cid, 'w', newline='') as fh:
+            w = csv.DictWriter(fh, fieldnames=list(allp[0].keys())); w.writeheader(); w.writerows([r for r in allp if r['case'] == cid])
     json.dump({'as_of': D.AS_OF, 'county': 'pg-county', 'cases': D.CASES}, open(OUT + '/files/pg-county-cases.json', 'w'), indent=1)
 
 

@@ -180,3 +180,7 @@ body{font-size:11pt;color:#000}.hero{background:#fff;color:#000;padding:0}.hero:
 @media print{.mapwrap{overflow:visible}.mapinfo{display:none}.mmap{min-width:0}}
 #map{margin-top:28px}.mmap .node text{font-size:16px}.mmap .elab text{font-size:14px}
 .mmap .edge path.hit{stroke:transparent!important;stroke-width:22!important;stroke-dasharray:none!important}
+table.recon td,table.recon th{vertical-align:top;font-size:.95rem}
+table.recon tbody tr:last-child th,table.recon tbody tr:last-child td{font-weight:700;border-top:2px solid #111}
+.dim{color:#777;font-style:italic}
+.dlrow{margin:.8rem 0}
