@@ -43,6 +43,10 @@ NAME2KEY = {'Calvin S. Hawkins': 'hawkins', 'Edward P. Burroughs': 'burroughs', 
 
 # file: (short label, what it did, district the money is aimed at or None, cases)
 WHAT = {
+ 'CR-101-2025': ('$20M to Temple Hills Community Center', 'Moved $20M of Park Fund balance to the Temple Hills Community Center capital project mid-year.', None, ['PG-11']),
+ 'CR-102-2025': ('$1M planning money to County Executive', 'Cut the Planning Department by $1M to fund a project charge to the County Executive\'s economic development deputy.', None, ['PG-11']),
+ 'CB-098-2025': ('$6.4M parks money to county offices', 'Added $10.86M to the FY2026 General Fund, including $6.425M in M-NCPPC special grants ($925K of it to the County Council).', None, ['PG-11', 'PG-01']),
+ 'CR-130-2025': ('$500K shuffled between nonprofits', 'Moved parks project-charge money: three groups raised (including Community on the Frontline), three cut.', None, ['PG-11', 'PG-01', 'PG-02']),
  'CR-005-2025': ('Casino money plan FY2025-27', 'Local impact (casino) money plan for FY2025 to FY2027. Listed Second District CDC at $4.25M a year and Joan\'s House at $2M a year.', 8, ['PG-03', 'PG-04']),
  'CB-022-2025': ('ARPA spending authority', 'Moved about $44.8M in spending authority to county agencies to finish federal relief (ARPA) projects with General Fund money.', None, ['PG-10']),
  'CR-001-2026': ('Parks money to a Council line', 'Moved $12.06M in recreation money and $925K in park money into a new Council-controlled line and zeroed out named groups.', None, ['PG-01', 'PG-02', 'PG-03', 'PG-04', 'PG-06']),
@@ -52,7 +56,7 @@ WHAT = {
  'CR-103-2026': ('Casino money plan FY2028-30', 'Local impact plan for FY2028 to FY2030. Adds $200K a year for Victory Church.', 8, ['PG-05']),
  'CR-122-2026': ('Grantmaking task force', 'Created a Council grantmaking transparency and accountability task force.', None, ['PG-01']),
 }
-ORDER = ['CR-005-2025', 'CB-022-2025', 'CR-001-2026', 'CR-019-2026', 'CR-060-2026', 'CB-049-2026', 'CR-103-2026', 'CR-122-2026']
+ORDER = ['CR-005-2025', 'CB-022-2025', 'CR-101-2025', 'CR-102-2025', 'CR-130-2025', 'CB-098-2025', 'CR-001-2026', 'CR-019-2026', 'CR-060-2026', 'CB-049-2026', 'CR-103-2026', 'CR-122-2026']
 
 def k(name):
     return NAME2KEY.get(name)

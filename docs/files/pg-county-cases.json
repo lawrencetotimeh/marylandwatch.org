@@ -49,6 +49,20 @@
      ]
     ],
     [
+     "CB-098-2025 (enacted Nov. 18, 2025) put $925,000 of M-NCPPC special grant money into the County Council's budget, part of $6,425,000 in parks money moved to county offices under a pending County and M-NCPPC agreement.",
+     "V",
+     [
+      "cb098s"
+     ]
+    ],
+    [
+     "CR-130-2025 (adopted Nov. 17, 2025) added $150,000 in parks project-charge money for the Community on the Frontline Day Camp Program.",
+     "V",
+     [
+      "cr130s"
+     ]
+    ],
+    [
      "The FY2026 County and M-NCPPC agreement set aside $925,000 for a \"Non-Profit Organization Recreation Pilot Program\" run by the County Council. It names no recipient.",
      "V",
      [
@@ -1273,8 +1287,8 @@
     ],
     [
      "Paid after \"stop\"",
-     "SEED and Denney House paid in FY2026.",
-     "Recommendations may not reach other agencies."
+     "FY2026, which began July 2025, after the April 2025 audits: SEED $29,696.91 in Housing subgrants and Denney House $51,700 in Health Department contracts.",
+     "These came through other agencies, not Council grants. Did anyone check the audits before paying?"
     ]
    ],
    "rules": [
@@ -1574,6 +1588,151 @@
     "omb_fy26",
     "appxb",
     "oit_memo"
+   ],
+   "drive": []
+  },
+  {
+   "id": "PG-11",
+   "slug": "fall-2025-parks-money-moves",
+   "title": "Fall 2025: $27.9 million in parks and planning money moved mid-year by Council action",
+   "who": "M-NCPPC (Prince George's parks and planning budget) and the County Council",
+   "dollars": 27925000,
+   "dollars_label": "M",
+   "dollars_note": "$20M + $6.425M + $1M + $500K across four actions adopted Oct. to Nov. 2025",
+   "hit": "Parks and planning money residents pay for through property taxes was reassigned after the budget passed: to one community center, to county offices and between nonprofits. Each move had a public hearing, but none came with posted criteria for who gets the money.",
+   "verified": [
+    [
+     "CR-101-2025 (adopted Oct. 7, 2025) cut the Park Fund's undesignated fund balance by $20 million and sent it to the Temple Hills Community Center capital project (Project 4.99.0331). The summary says the change addresses capital needs in the southern part of the county.",
+     "V",
+     [
+      "cr101s"
+     ]
+    ],
+    [
+     "CR-102-2025 (adopted Oct. 7, 2025) cut the Planning Department by $1 million to fund a new $1 million project charge to the County Executive's Deputy Chief Administrative Officer for Economic Development, for economic development planning.",
+     "V",
+     [
+      "cr102s"
+     ]
+    ],
+    [
+     "CB-098-2025 (enacted Nov. 18, 2025) added $10,860,000 to the FY2026 General Fund, including $6,425,000 in M-NCPPC special grants under a pending agreement: $5,000,000 for an Office of Central Services capital project, $925,000 to the County Council and $500,000 to DPIE. It also added $3,350,000 for the County Executive's office, mainly to fund authorized positions, and moved $1,000,000 from Non-Departmental discretionary grants to agencies for a Strike Force 311 initiative.",
+     "V",
+     [
+      "cb098s"
+     ]
+    ],
+    [
+     "CR-130-2025 (adopted Nov. 17, 2025) moved $500,000 in parks project-charge money: up $250,000 for Local Initiatives Support Corporation, $150,000 for the Community on the Frontline Day Camp Program and $100,000 for Boris L. Henson Foundation, Joy Labs D7; eliminated Nu Momish ($250,000), Diplomatic Perspective ($150,000) and The Heights CDC: Town of District Heights ($100,000).",
+     "V",
+     [
+      "cr130s"
+     ]
+    ],
+    [
+     "The Office of Management and Budget called CR-130-2025 a no-cost reallocation of existing project charges. It does not say how the groups were chosen.",
+     "W",
+     [
+      "cr130o"
+     ]
+    ],
+    [
+     "Total moved across the four actions: $27,925,000 (our math: $20,000,000 + $6,425,000 + $1,000,000 + $500,000).",
+     "M",
+     [
+      "cr101s",
+      "cb098s",
+      "cr102s",
+      "cr130s"
+     ]
+    ]
+   ],
+   "flags": [
+    [
+     "$20 million to one project mid-year",
+     "Fund balance moved to the Temple Hills Community Center after the budget passed.",
+     "What is the project's cost, scope and timeline, and why not the regular capital plan?"
+    ],
+    [
+     "Parks money to county offices",
+     "$1M to the County Executive's office and $6.425M to county agencies and the Council.",
+     "Parks and planning taxes paying for non-parks offices needs a clear public reason."
+    ],
+    [
+     "$925,000 to the Council",
+     "CB-098-2025 put $925,000 in the Council budget. The FY2026 County and M-NCPPC agreement set aside $925,000 for a Council recreation pilot, and the Council paid $925,000 to the Edward Charles Foundation (see PG-01). The amounts match; the records do not yet show they are the same money.",
+     "Who chose the recipient, and how?"
+    ],
+    [
+     "Nonprofits swapped with no posted criteria",
+     "Three groups cut, three raised in CR-130-2025.",
+     "What standard decided who lost and who gained?"
+    ]
+   ],
+   "rules": [
+    [
+     "Maryland Land Use Article, Title 18",
+     "The Council may amend the M-NCPPC budget by resolution after a public hearing.",
+     "cr101s"
+    ],
+    [
+     "County Charter Secs. 814 and 815",
+     "Transfers and supplemental appropriations.",
+     "charter"
+    ]
+   ],
+   "right": [
+    "A cost estimate, scope and schedule for the Temple Hills Community Center project.",
+    "A written work plan and results for the $1 million economic development project charge.",
+    "Posted criteria for which groups get project charges."
+   ],
+   "wrong": [
+    "Large mid-year transfers with no project plan (mismanagement).",
+    "Project-charge money moved between groups with no criteria (risk of favoritism)."
+   ],
+   "records": [
+    [
+     "Temple Hills Community Center project budget, scope and schedule",
+     "mncppc"
+    ],
+    [
+     "Work plan, spending and results for the $1 million economic development project charge",
+     "law"
+    ],
+    [
+     "The County and M-NCPPC special grant agreement behind CB-098-2025",
+     "omb"
+    ],
+    [
+     "Applications and criteria for CR-130-2025 project-charge changes",
+     "council"
+    ]
+   ],
+   "questions": [
+    [
+     "What will the $20 million build, and when?",
+     "mncppc"
+    ],
+    [
+     "What has the $1 million economic development project charge produced?",
+     "law"
+    ],
+    [
+     "Why were Nu Momish, Diplomatic Perspective and The Heights CDC cut?",
+     "council"
+    ]
+   ],
+   "their_side": [
+    "The Council says CR-101-2025 addresses capital needs in the southern part of the county (Agenda Item Summary).",
+    "The Council says CR-102-2025 takes advantage of opportunities identified after the budget was adopted (Agenda Item Summary).",
+    "OMB says CR-130-2025 has no net budget impact (fiscal statement)."
+   ],
+   "links": [
+    "cr101s",
+    "cr102s",
+    "cb098s",
+    "cr130s",
+    "cr130o"
    ],
    "drive": []
   }

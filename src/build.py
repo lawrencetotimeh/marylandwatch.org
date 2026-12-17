@@ -25,11 +25,11 @@ TITLE = {'council': 'County Council', 'law': 'County Executive / Office of Law',
          'ethics': 'Office of Ethics and Accountability', 'mncppc': 'M-NCPPC (Parks and Planning)', 'portal': 'County records portal',
          'ola': 'Maryland Office of Legislative Audits', 'osp': 'Office of the State Prosecutor'}
 SINCE = {'PG-01': 'Jan 2026', 'PG-02': 'Feb 24, 2026', 'PG-03': 'FY2024', 'PG-04': 'FY2025', 'PG-05': 'May 29, 2026',
-         'PG-06': 'FY2026', 'PG-07': 'FY2026', 'PG-08': 'FY2024', 'PG-09': 'FY2024', 'PG-10': 'Dec 2024', 'PG-11': 'FY2026'}
+         'PG-06': 'FY2026', 'PG-07': 'FY2026', 'PG-08': 'FY2024', 'PG-09': 'FY2024', 'PG-10': 'Dec 2024', 'PG-11': 'Oct 2025'}
 CASE_DISTRICT = {'PG-03': 8, 'PG-04': 8, 'PG-05': 8, 'PG-07': 8}
 POT = {'PG-01': 'Council grants', 'PG-02': 'Parks money', 'PG-03': 'Council grants', 'PG-04': 'Casino money',
        'PG-05': 'Casino money', 'PG-06': 'Casino money', 'PG-07': 'Council grants', 'PG-08': 'Council grants',
-       'PG-09': 'Audits', 'PG-10': 'Federal relief', 'PG-11': 'Council office'}
+       'PG-09': 'Audits', 'PG-10': 'Federal relief', 'PG-11': 'Parks money'}
 
 COUNTIES = [('pg-county', "Prince George's County", True)] + [(re.sub(r'[^a-z]+', '-', n.lower()).strip('-'), n, False) for n in [
     'Allegany', 'Anne Arundel', 'Baltimore City', 'Baltimore County', 'Calvert', 'Caroline', 'Carroll', 'Cecil', 'Charles',
