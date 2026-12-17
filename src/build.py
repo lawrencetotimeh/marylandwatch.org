@@ -5,6 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import cases as D
 import council as K
 import offices as O
+import flows as F
+import textwrap
 import hashlib
 VER = hashlib.md5(open(os.path.join(HERE,'site.css'),'rb').read()+open(os.path.join(HERE,'site.js'),'rb').read()).hexdigest()[:8]
 
@@ -265,6 +267,80 @@ def county():
                               [('Home', '/'), ("Prince George's County", None)], '/pg-county/'))
 
 # ------------------------------------------------------------------ case pages
+STAT = {'paid': ('Paid', 'County data or an official statement shows this money moved.'),
+        'plan': ('Approved or budgeted', 'Approved or budgeted. Not proof it was paid.'),
+        'returned': ('Returned', 'Money sent back.'),
+        'held': ('Still held', 'Money still with the group.'),
+        'cut': ('Cut', 'Removed from a budget line.'),
+        'unknown': ('No public record', 'No public record shows what happened. This is the gap.')}
+
+def timeline_html(cid):
+    ev = F.TL.get(cid)
+    if not ev: return ''
+    dated = sorted([e for e in ev if e[0]], key=lambda e: e[0]); open_ = [e for e in ev if not e[0]]
+    li = ''
+    for iso, shown, text, lab, refs in dated + open_:
+        li += '<li class="%s"><span class="tdate">%s</span><div>%s %s <span class="srcs">%s</span></div></li>' % (
+            'topen' if not iso else '', E(shown), tag(lab), E(text), ' '.join(src(r) for r in refs))
+    return '<section id="timeline"><h2>Timeline</h2><ol class="tline">%s</ol></section>' % li
+
+def wrap(t, n=24):
+    return textwrap.wrap(t, n) or ['']
+
+def map_html(cid):
+    m = F.MAP.get(cid)
+    if not m: return ''
+    nodes, edges = m['nodes'], m['edges']
+    W_, NW, colx = 1000, 182, [5, 278, 551, 815]
+    cols = {}
+    for k, (lab, col, kind) in nodes.items(): cols.setdefault(col, []).append(k)
+    pos, hmax = {}, 0
+    for col, ks in cols.items():
+        y = 20 + m.get('yoff', {}).get(col, 0)
+        for k in ks:
+            lines = wrap(nodes[k][0], 17); h = 24 + 20 * len(lines)
+            pos[k] = (colx[col], y, h, lines); y += h + 34
+        hmax = max(hmax, y)
+    H = max(hmax, 200)
+    info = []
+    svg_e, svg_n = '', ''
+    for i, (a, b, amt, st, note, refs, anchor) in enumerate(edges):
+        xa, ya, ha, _ = pos[a]; xb, yb, hb, _ = pos[b]
+        x1, y1, x2, y2 = xa + NW, ya + ha / 2, xb, yb + hb / 2
+        same = xb <= xa
+        if same:  # same column: route below
+            x1, y1, x2 = xa + NW / 2, ya + ha, xb + NW / 2
+        cx = (x1 + x2) / 2
+        d = 'M%.0f,%.0f C%.0f,%.0f %.0f,%.0f %.0f,%.0f' % (x1, y1, cx, y1, cx, y2, x2, y2)
+        nin = sum(1 for e in edges if e[1] == b); nout = sum(1 for e in edges if e[0] == a)
+        t_ = 0.3 if nin > 1 and nout <= 1 else (0.7 if nout > 1 else 0.5); u_ = 1 - t_
+        mx = u_**3*x1 + 3*u_*u_*t_*cx + 3*u_*t_*t_*cx + t_**3*x2; my = u_**3*y1 + 3*u_*u_*t_*y1 + 3*u_*t_*t_*y2 + t_**3*y2
+        info.append({'t': '%s → %s' % (nodes[a][0], nodes[b][0]), 'amt': amt, 'st': STAT[st][0], 'sd': STAT[st][1], 'note': note,
+                     'src': [[D.LABEL.get(r, r), D.L[r]] for r in refs], 'go': anchor})
+        lab = ('<g class="elab"><rect x="%.0f" y="%.0f" width="%d" height="22" rx="11"/><text x="%.0f" y="%.0f">%s</text></g>' % (
+            mx - (len(amt) * 4.6 + 10), my - 11, int(len(amt) * 9.2 + 20), mx, my + 5, E(amt))) if (amt and not same) else ''
+        svg_e += '<g class="edge e-%s" tabindex="0" role="button" data-i="%d" aria-label="%s"><path d="%s" marker-end="url(#ah-%s)"/>%s</g>' % (
+            st, i, E('%s to %s, %s, %s' % (nodes[a][0], nodes[b][0], amt or '', STAT[st][0])), d, st, lab)
+    for k, (lab, col, kind) in nodes.items():
+        x, y, h, lines = pos[k]
+        ins = [(i, e) for i, e in enumerate(edges) if e[1] == k or e[0] == k]
+        notes = '; '.join(STAT[e[3]][0] + (' ' + e[2] if e[2] else '') for i, e in ins)
+        info.append({'t': lab, 'amt': '', 'st': {'src': 'Where the money came from', 'plan': 'Decision or plan', 'org': 'Who got it', 'out': 'What happened'}[kind], 'sd': '',
+                     'note': 'Connected lines: ' + notes, 'src': [], 'go': 'show'})
+        tx = ''.join('<tspan x="%d" dy="%d">%s</tspan>' % (x + 12, 20 if j else 0, E(l)) for j, l in enumerate(lines))
+        svg_n += '<g class="node n-%s" tabindex="0" role="button" data-i="%d" aria-label="%s"><rect x="%d" y="%d" width="%d" height="%d" rx="10"/><text x="%d" y="%d">%s</text></g>' % (
+            kind, len(info) - 1, E(lab), x, y, NW, h, x + 12, y + 27, tx)
+    defs = ''.join('<marker id="ah-%s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-%s"/></marker>' % (k, k) for k in STAT)
+    heads = ''.join('<text class="colh" x="%d" y="14">%s</text>' % (colx[i] + 2, t) for i, t in enumerate(['WHERE IT CAME FROM', 'DECISION OR PLAN', 'WHO GOT IT', 'WHAT HAPPENED']) if i in cols)
+    legend = ''.join('<span class="lg lg-%s"><i></i>%s</span>' % (k, v[0]) for k, v in STAT.items())
+    return """<section id="map"><h2>Follow the money</h2>
+<p class="small">Where the money was supposed to go, and where the records show it went. Tap any box or line for the details and the source.</p>
+<div class="legend">%s</div>
+<div class="mapwrap"><svg class="mmap" viewBox="0 -10 %d %d" role="group" aria-label="Money map"><defs>%s</defs>%s%s%s</svg></div>
+<div class="mapinfo" id="mapinfo" aria-live="polite"><p class="small">Tap a box or a line on the map.</p></div>
+<script type="application/json" class="mapdata">%s</script></section>""" % (legend, W_, H + 20, defs, heads, svg_e, svg_n, json.dumps(info).replace('</', '<\\/'))
+
+
 def case_page(i, c):
     prev = D.CASES[i - 1] if i > 0 else None
     nxt = D.CASES[i + 1] if i + 1 < len(D.CASES) else None
@@ -303,7 +379,7 @@ def case_page(i, c):
             ('<a class="btn btn-ghost-dark" href="%s">Open in my email</a>' % E(mailto)) if mailto else '')
     cv = K.case_votes(c['id'])
     vsec = ('<section id="votes"><h2>The votes</h2><p class="small">Who asked for it, who moved it and how every member voted. A yes vote is not wrongdoing.</p>%s</section>' % ''.join(vote_block(v) for v in cv)) if cv else '<section id="votes"><h2>The votes</h2><p>We found no separate Council vote on these specific payments. They came out of grant budgets the Council approves each year.</p></section>'
-    toc = [('show', 'What the records show'), ('votes', 'The votes'), ('flags', 'Red flags'), ('rules', 'Rules that apply'), ('know', 'How we would know'),
+    toc = ([('map', 'Follow the money')] if c['id'] in F.MAP else []) + [('show', 'What the records show')] + ([('timeline', 'Timeline')] if c['id'] in F.TL else []) + [('votes', 'The votes'), ('flags', 'Red flags'), ('rules', 'Rules that apply'), ('know', 'How we would know'),
            ('records', 'Records that would settle it'), ('questions', 'Open questions'), ('theirs', 'Their side'), ('act', 'What you can do')]
     tochtml = ''.join('<li><a href="#%s">%s</a></li>' % (a, t) for a, t in toc)
     body = '''
@@ -314,12 +390,13 @@ def case_page(i, c):
 <p class="lead"><b>Why it matters to residents:</b> %s</p>
 <div class="herobtns"><a class="btn btn-gold" href="#act">What can I do?</a><button class="btn btn-ghost share" data-title="%s">Share this case</button></div>
 </div></section>
+<div class="wrap">%s</div>
 <div class="wrap casegrid">
 <aside class="toc" aria-label="On this page"><p class="kick">On this page</p><ol>%s</ol>
 <p class="small">Open since: <b>%s</b></p></aside>
 <div class="casebody">
 <section id="show"><h2>What the records show</h2><ul class="ver">%s</ul>%s</section>
-%s
+%s%s
 <section id="flags"><h2>Red flags</h2><p class="small">A red flag is a reason to ask, not a finding.</p>%s</section>
 <section id="rules"><h2>The rules that apply</h2><ul class="list">%s</ul><p class="small">General information, not legal advice. Read the source.</p></section>
 <section id="know"><h2>How we would know</h2><div class="know"><div class="ok"><h3>If the money was handled right, these records exist</h3><ul>%s</ul></div>
@@ -339,7 +416,7 @@ def case_page(i, c):
 %s
 <nav class="pn" aria-label="Other cases">%s%s</nav>
 </div></div>''' % (c['id'], E(POT[c['id']]), E(c['title']), E(c['who']), district_chip(CASE_DISTRICT.get(c['id'])) + ('<p class="ochips"><span>Offices involved:</span> %s</p>' % ' '.join('<a href="/pg-county/offices/#%s">%s</a>' % (k, E(n)) for k, n in O.case_offices(c['id']))), money(c['dollars']), tag(c['dollars_label']), E(c['dollars_note']), E(c['hit']), E(c['title']),
-                    tochtml, SINCE[c['id']], ver, extra, vsec, flags, rules, right, wrong, recs, qs, their, letters,
+                    map_html(c['id']), tochtml, SINCE[c['id']], ver, extra, timeline_html(c['id']), vsec, flags, rules, right, wrong, recs, qs, their, letters,
                     ('<section><h2>More documents for this case</h2><ul class="list">%s</ul></section>' % more) if more else '',
                     ('<a href="/pg-county/%s/"><small>Previous</small>%s %s</a>' % (prev['slug'], prev['id'], E(prev['title']))) if prev else '<span></span>',
                     ('<a class="nx" href="/pg-county/%s/"><small>Next</small>%s %s</a>' % (nxt['slug'], nxt['id'], E(nxt['title']))) if nxt else '<span></span>')

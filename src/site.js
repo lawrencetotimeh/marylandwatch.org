@@ -19,6 +19,16 @@ var list=$('#cases');if(list){var q=$('#q'),sort=$('#sort'),pot='all',cnt=$('#co
  var orig=$$('.case',list);sort.addEventListener('change',function(){var a=orig.slice();if(sort.value==='dollars')a.sort(function(x,y){return y.dataset.dollars-x.dataset.dollars});a.forEach(function(c){list.appendChild(c)})});apply()}
 // office filter
 var oq=$('#oq');if(oq)oq.addEventListener('input',function(){var t=oq.value.toLowerCase().trim();$$('.ocard').forEach(function(c){c.hidden=t&&c.dataset.text.indexOf(t)<0})});
+// money map
+$$('.mmap').forEach(function(svg){var sec=svg.closest('section');var data=JSON.parse(sec.querySelector('.mapdata').textContent);var box=sec.querySelector('.mapinfo');
+ var GO={show:'What the records show',flags:'Red flags',records:'Records that would settle it',votes:'The votes',timeline:'Timeline'};
+ function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+ function pick(el){$$('.sel',svg).forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');var d=data[+el.dataset.i];
+  var h='<h3>'+esc(d.t)+'</h3><p>'+(d.amt?'<span class="amt">'+esc(d.amt)+'</span>':'')+'<span class="st">'+esc(d.st)+'</span>'+esc(d.sd)+'</p><p>'+esc(d.note)+'</p>';
+  if(d.src.length)h+='<p>'+d.src.map(function(s){return '<a class="src" href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join(' ')+'</p>';
+  h+='<p><a href="#'+d.go+'">Go to: '+(GO[d.go]||'details')+'</a></p>';box.innerHTML=h}
+ $$('.node,.edge',svg).forEach(function(el){el.addEventListener('click',function(){pick(el)});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el)}})});
+});
 // copy letter
 $$('.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.target).textContent;
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Letter copied. Paste it into your email.')},function(){var r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.target));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Letter selected. Press copy.')})})});
