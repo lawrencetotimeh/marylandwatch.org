@@ -145,7 +145,7 @@ def page(path, title, body, desc='', crumbs=None, active=''):
     navh = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in nav)
     full_title = (title + ' | Maryland Watch') if title != 'Maryland Watch' else 'Maryland Watch: follow the money in Maryland counties'
     return '''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title><meta name="description" content="%s">
 <meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">
 <meta property="og:url" content="%s%s"><meta name="theme-color" content="#111111">
@@ -166,7 +166,7 @@ def page(path, title, body, desc='', crumbs=None, active=''):
 <p>Maryland Watch is a public oversight project. It does not endorse candidates. Send corrections or records: <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a></p>
 <p class="small">The power of the people is greater than the people in power.</p>
 </div></footer>
-<script src="/assets/site.js?v=%s" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "09c1b9fe3046455db3f0231fdd0e24f7"}'></script><script src="/assets/site.js?v=%s" defer></script>
 </body></html>''' % (E(full_title), E(desc), E(full_title), E(desc), SITE, path, VER, navh, DL_HREF, crumb, body, E(D.AS_OF), VER)
 
 
