@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+"""Maryland Watch static site generator. Data comes from the v1 case file (cases.py)."""
+import sys, os, shutil, html, json, re
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import cases as D
+
+OUT = os.path.join(HERE, '..', 'docs')
+FORM_URL = ''   # Google Form link. Empty = download button points straight at the PDF.
+PDF_NAME = 'Maryland-Watch-PG-County-Case-Files-v1.pdf'
+PDF_SRC = os.path.join(HERE, PDF_NAME)
+SITE = 'https://marylandwatch.org'
+
+E = lambda s: html.escape(str(s), quote=True)
+
+LAB = {'V': ('Verified', 'v', 'A government record, filing or official statement shows it.'),
+       'N': ('News', 'n', 'A news outlet reported it. Confirm it before relying on it.'),
+       'M': ('Our math', 'm', 'Our arithmetic from the records shown. Check it.'),
+       'W': ('Their words', 'w', "An official's or organization's own statement."),
+       'A': ('Assumption', 'a', 'Our working assumption, stated so you can test it.')}
+TITLE = {'council': 'County Council', 'law': 'County Executive / Office of Law', 'finance': 'Office of Finance',
+         'omb': 'Office of Management and Budget', 'health': 'Health Department', 'housing': 'Housing and Community Development',
+         'ethics': 'Office of Ethics and Accountability', 'mncppc': 'M-NCPPC (Parks and Planning)', 'portal': 'County records portal',
+         'ola': 'Maryland Office of Legislative Audits', 'osp': 'Office of the State Prosecutor'}
+SINCE = {'PG-01': 'Jan 2026', 'PG-02': 'Feb 24, 2026', 'PG-03': 'FY2024', 'PG-04': 'FY2025', 'PG-05': 'May 29, 2026',
+         'PG-06': 'FY2026', 'PG-07': 'FY2026', 'PG-08': 'FY2024', 'PG-09': 'FY2024', 'PG-10': 'Dec 2024', 'PG-11': 'FY2026'}
+POT = {'PG-01': 'Council grants', 'PG-02': 'Parks money', 'PG-03': 'Council grants', 'PG-04': 'Casino money',
+       'PG-05': 'Casino money', 'PG-06': 'Casino money', 'PG-07': 'Council grants', 'PG-08': 'Council grants',
+       'PG-09': 'Audits', 'PG-10': 'Federal relief', 'PG-11': 'Council office'}
+
+COUNTIES = [('pg-county', "Prince George's County", True)] + [(re.sub(r'[^a-z]+', '-', n.lower()).strip('-'), n, False) for n in [
+    'Allegany', 'Anne Arundel', 'Baltimore City', 'Baltimore County', 'Calvert', 'Caroline', 'Carroll', 'Cecil', 'Charles',
+    'Dorchester', 'Frederick', 'Garrett', 'Harford', 'Howard', 'Kent', 'Montgomery', "Queen Anne's", "St. Mary's",
+    'Somerset', 'Talbot', 'Washington', 'Wicomico', 'Worcester']]
+
+VOTES = [('CR-005-2025', 'Local impact plan FY2025-27', 'Feb 18, 2025', '7 yes, 3 absent', 'Dernoga / Blegay'),
+         ('CR-001-2026', 'Moved parks money to a Council line', 'Feb 24, 2026', '8 yes, 1 no, 2 absent', 'Burroughs / Fisher'),
+         ('CR-019-2026', 'Local impact plan FY2026-28', 'Apr 14, 2026', '9 yes, 2 absent', 'Fisher / Hunter'),
+         ('CR-060-2026', '$4.05M supplemental plan', 'Jun 29, 2026', '7 yes, 3 absent, 1 abstain', 'Burroughs / Olson'),
+         ('CR-103-2026', 'Local impact plan FY2028-30', 'Oct 27, 2026', '10 yes, 1 abstain', 'Adams / Burroughs')]
+POTS = [('Casino money (Local Impact Grants)', 'The state shares gaming tax revenue from MGM National Harbor with the county. State law says it is spent under a multiyear plan made with the Local Development Council (a citizen board), primarily for communities near the casino, with a yearly report to the state by Dec. 31. The County Council approves each plan by resolution after a public hearing.'),
+        ('Council grants', 'The Council awards grants from the county budget (Non-Departmental, community action and discretionary grants). Award lists are posted after the fiscal year. Applications, scopes of work and reports are not posted.'),
+        ('Parks money (M-NCPPC project charges)', 'The Council directs part of the parks budget to named organizations as "project charges," which work as reimbursements for approved projects. The Council can move these lines by resolution.'),
+        ('Federal relief (ARPA)', 'The county received $176.6 million from the U.S. Treasury. It had to commit the money by Dec. 31, 2024 and spend it by Dec. 31, 2026, and it reports projects to Treasury every quarter.')]
+LAW = [('Maryland State Government Article Sec. 9-1A-31', 'Local impact grants: multiyear plan with the Local Development Council; spend primarily near the facility; yearly report by Dec. 31.', 'law_lig'),
+       ("Prince George's County Code Sec. 10-309.02 (CB-88-2015)", 'Local impact plan: Local Development Council reviews and comments; Council approves by resolution after a public hearing; amendments follow the same steps.', 'cb88'),
+       ('County Charter Sec. 313', 'The County Auditor may audit any agency receiving funds appropriated or approved by the Council.', 'charter'),
+       ('County Charter Secs. 814 and 815', "Transfers of appropriations and supplemental appropriations, on the County Executive's recommendation.", 'charter'),
+       ('Council Resolution CR-51-1991', 'Directs the audit office to audit grants and transfer payments.', None),
+       ('Maryland Land Use Article, Title 18', 'The M-NCPPC budget may be amended by County Council resolution after public hearing and notice.', None),
+       ('Maryland Public Information Act, General Provisions Article Sec. 4-101 and following', 'Anyone may request public records. Answer due within 30 days. Fee waivers under Sec. 4-206(e). Disputes go to the Public Access Ombudsman, free.', 'mpia_page'),
+       ('Federal State and Local Fiscal Recovery Funds rules (U.S. Treasury)', 'ARPA money obligated by Dec. 31, 2024, spent by Dec. 31, 2026, reported quarterly.', 'arpa_treas')]
+REPORT = [('County Office of Audits and Investigations / County Auditor', 'Audits of Council-approved funds', 'Through the County Council, 301-952-3700'),
+          ('Office of Ethics and Accountability', 'Financial disclosures, conflicts of interest', D.C['ethics'][1]),
+          ('Maryland Office of Legislative Audits', 'Fraud hotline for misuse of state money', '1-877-FRAUD-11'),
+          ('Office of the State Prosecutor', 'Misconduct by public officials', D.L.get('osp', ''))]
+
+
+def money(v):
+    return '${:,.2f}'.format(v) if v % 1 else '${:,.0f}'.format(v)
+
+def short_money(v):
+    if v >= 1e6: return '${:.1f}M'.format(v / 1e6).replace('.0M', 'M')
+    if v >= 1e3: return '${:.0f}K'.format(v / 1e3)
+    return money(v)
+
+def tag(l):
+    n, c, t = LAB[l]
+    return '<span class="tag tag-%s" title="%s">%s</span>' % (c, E(t), n)
+
+def src(ref):
+    url = D.L.get(ref)
+    if not url: return ''
+    label = D.LABEL.get(ref, ref)
+    return '<a class="src" href="%s" target="_blank" rel="noopener">%s<span class="vh"> (opens source)</span></a>' % (E(url), E(label))
+
+def contact(k):
+    c = D.C.get(k)
+    return c[1] if c else ''
+
+def first_contact(k):
+    return contact(k).split(';')[0].split(',')[0].strip()
+
+def email_of(k):
+    m = re.search(r'[\w.+-]+@[\w.-]+', contact(k))
+    return m.group(0) if m else ''
+
+DL_HREF = FORM_URL or '/files/' + PDF_NAME
+
+# ------------------------------------------------------------------ layout
+def page(path, title, body, desc='', crumbs=None, active=''):
+    depth = path.strip('/').count('/') + (1 if path.strip('/') else 0)
+    crumb = ''
+    if crumbs:
+        crumb = '<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>' + ''.join(
+            ('<li><a href="%s">%s</a></li>' % (E(h), E(t))) if h else '<li aria-current="page">%s</li>' % E(t) for t, h in crumbs) + '</ol></nav>'
+    nav = [('/pg-county/', 'Counties'), ('/learn/', 'Learn'), ('/act/', 'Take action'), ('/about/', 'About')]
+    navh = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in nav)
+    full_title = (title + ' | Maryland Watch') if title != 'Maryland Watch' else 'Maryland Watch: follow the money in Maryland counties'
+    return '''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%s</title><meta name="description" content="%s">
+<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">
+<meta property="og:url" content="%s%s"><meta name="theme-color" content="#111111">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="flagbar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>MARYLAND WATCH</b><small>Follow the money, county by county</small></span></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" class="nav" aria-label="Main">%s<a class="btn btn-gold navdl" href="%s">Get the case file</a></nav>
+</div></header>
+%s
+<main id="main">%s</main>
+<footer class="foot"><div class="wrap">
+<p class="fbig">Questions, not accusations.</p>
+<p>A red flag is a reason to ask, not a finding. No court, prosecutor, auditor or ethics board has made a finding on any case here unless the case says so. Records as of %s.</p>
+<p>Maryland Watch is a public oversight project. It does not endorse candidates. Send corrections or records: <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a></p>
+<p class="small">The power of the people is greater than the people in power.</p>
+</div></footer>
+<script src="/assets/site.js" defer></script>
+</body></html>''' % (E(full_title), E(desc), E(full_title), E(desc), SITE, path, navh, DL_HREF, crumb, body, E(D.AS_OF))
+
+
+def write(path, doc):
+    fp = os.path.join(OUT, path.strip('/'), 'index.html') if not path.endswith('.html') else os.path.join(OUT, path.strip('/'))
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    open(fp, 'w').write(doc)
+
+
+def dl_block(note=True):
+    return '''<section class="dlbox"><div><p class="kick">Free download</p><h2>The full case file, version 1</h2>
+<p>%d cases, every record linked, the laws that apply and the questions that still need answers. Download it, keep a copy and share it.</p></div>
+<a class="btn btn-gold btn-lg" href="%s">Download the case file (PDF)</a></section>''' % (len(D.CASES), DL_HREF)
+
+# ------------------------------------------------------------------ home
+def home():
+    live = [c for c in COUNTIES if c[2]]
+    soon = [c for c in COUNTIES if not c[2]]
+    biggest = sorted(D.CASES, key=lambda c: -c['dollars'])
+    cards = ''.join('''<a class="ccard" href="/pg-county/%s/"><span class="cid">%s</span><span class="cnum">%s</span><span class="ctit">%s</span></a>''' % (c['slug'], c['id'], short_money(c['dollars']), E(c['title'])) for c in biggest[:6])
+    body = '''
+<section class="hero"><div class="wrap">
+<p class="kick">Public oversight for every county in Maryland</p>
+<h1>Your tax dollars leave a paper trail. We follow it.</h1>
+<p class="lead">Maryland Watch collects what public records show about how county money is awarded, paid and reported. Every case links to the original document, labels what is verified, and tells you exactly who can answer the open questions.</p>
+<div class="herobtns"><a class="btn btn-gold btn-lg" href="/pg-county/">Start with Prince George's County</a><a class="btn btn-ghost btn-lg" href="%s">Download the case file</a></div>
+</div></section>
+
+<section class="wrap counties" aria-labelledby="ch"><h2 id="ch">Pick a county</h2>
+<div class="tabs" role="list">%s%s</div>
+<p class="small">Prince George's County is live. The other 23 jurisdictions are next. Want to help build your county's file? <a href="/act/#volunteer">Here's how.</a></p>
+</section>
+
+<section class="wrap"><h2>Prince George's County: the largest dollar figures</h2>
+<p class="small">Each case is built on its own figure. Cases overlap, so do not add them together.</p>
+<div class="cgrid">%s</div>
+<p><a class="more" href="/pg-county/">See all %d cases and the dashboard</a></p></section>
+
+<section class="band"><div class="wrap three">
+<div><p class="step">1</p><h3>Read the receipts</h3><p>Every claim carries a label: verified, news, our math, their words or assumption. Click through to the record itself.</p></div>
+<div><p class="step">2</p><h3>Ask the question</h3><p>Each case lists the open questions and the office that can answer them, with contact information.</p></div>
+<div><p class="step">3</p><h3>Request the records</h3><p>Anyone can file a Maryland Public Information Act request. We give you the letter, the deadlines and where to send it.</p></div>
+</div></section>
+<div class="wrap">%s</div>
+''' % (DL_HREF,
+       ''.join('<a role="listitem" class="tab tab-live" href="/%s/"><b>%s</b><span>%d cases</span></a>' % (s, E(n), len(D.CASES)) for s, n, _ in live),
+       ''.join('<span role="listitem" class="tab tab-soon"><b>%s</b><span>Coming</span></span>' % E(n) for s, n, _ in soon),
+       cards, len(D.CASES), dl_block())
+    write('/', page('/', 'Maryland Watch', body, 'Public oversight of county money in Maryland. Case files with every record linked, starting with Prince George\'s County.'))
+
+# ------------------------------------------------------------------ county dashboard
+def county():
+    pots = sorted(set(POT.values()))
+    rows = ''
+    for c in D.CASES:
+        who = ', '.join(sorted({TITLE[r[1]] for r in c['records'] if r[1] in TITLE}))
+        rows += '''<article class="case" data-pot="%s" data-text="%s" data-dollars="%s">
+<div class="casehead"><span class="cid">%s</span><span class="pot">%s</span></div>
+<h3><a href="/pg-county/%s/">%s</a></h3>
+<p class="big">%s %s</p>
+<p class="hit">%s</p>
+<dl class="meta"><div><dt>Open since</dt><dd>%s</dd></div><div><dt>Red flags</dt><dd>%d</dd></div><div><dt>Who can answer</dt><dd>%s</dd></div></dl>
+<a class="btn btn-dark" href="/pg-county/%s/">Open the case</a></article>''' % (
+            E(POT[c['id']]), E((c['title'] + ' ' + c['who'] + ' ' + c['hit']).lower()), c['dollars'], c['id'], E(POT[c['id']]),
+            c['slug'], E(c['title']), money(c['dollars']), tag(c['dollars_label']), E(c['hit']), SINCE[c['id']], len(c['flags']), E(who), c['slug'])
+    flags = sum(len(c['flags']) for c in D.CASES)
+    qs = sum(len(c['questions']) for c in D.CASES)
+    recs = sum(len(c['records']) for c in D.CASES)
+    votes = ''.join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % tuple(E(x) for x in v) for v in VOTES)
+    pot_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(t), E(d)) for t, d in POTS)
+    sysg = ''.join('<li><b>%s.</b> %s %s</li>' % (E(t), E(d), src(k)) for t, d, k in D.SYSTEM)
+    body = '''
+<section class="hero hero-sm"><div class="wrap">
+<p class="kick">County file</p><h1>Prince George's County</h1>
+<p class="lead">%d cases about how grant, casino, parks and federal relief money was awarded and paid. Records as of %s.</p>
+</div></section>
+<section class="wrap stats" aria-label="At a glance">
+<div class="stat"><span class="n" data-count="%d">%d</span><span>cases</span></div>
+<div class="stat"><span class="n" data-count="%d">%d</span><span>red flags</span></div>
+<div class="stat"><span class="n" data-count="%d">%d</span><span>records that would settle them</span></div>
+<div class="stat"><span class="n" data-count="%d">%d</span><span>open questions</span></div>
+</section>
+<section class="wrap" aria-labelledby="cl"><h2 id="cl">All cases</h2>
+<div class="filters"><label for="q">Search cases</label><input id="q" type="search" placeholder="Name, group or topic" autocomplete="off">
+<div class="chips" role="group" aria-label="Filter by type of money"><button class="chip on" data-pot="all" aria-pressed="true">All</button>%s</div>
+<label for="sort">Sort</label><select id="sort"><option value="id">Case number</option><option value="dollars">Largest dollars first</option></select></div>
+<p class="small">Dollars are the figure each case is built on. Cases overlap, so do not add them together.</p>
+<p id="count" class="small" aria-live="polite"></p>
+<div class="cases" id="cases">%s</div></section>
+<section class="band"><div class="wrap"><h2>How this hits residents</h2><ul class="hits">%s</ul></div></section>
+<section class="wrap"><h2>Four pots of money, explained</h2>%s</section>
+<section class="wrap"><h2>Key votes</h2><p class="small">From the Council's own Agenda Item Summaries. A yes vote is not wrongdoing. Full roll calls are on %s.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Resolution</th><th scope="col">What it did</th><th scope="col">Adopted</th><th scope="col">Vote</th><th scope="col">Moved / seconded</th></tr></thead><tbody>%s</tbody></table></div></section>
+<section class="wrap"><h2>System gaps</h2><p>These are not about one group. They are why the public has to file records requests to learn basic facts.</p><ul class="list">%s</ul></section>
+<div class="wrap">%s</div>''' % (len(D.CASES), E(D.AS_OF), len(D.CASES), len(D.CASES), flags, flags, recs, recs, qs, qs,
+       ''.join('<button class="chip" data-pot="%s" aria-pressed="false">%s</button>' % (E(p), E(p)) for p in pots), rows,
+       ''.join('<li><a href="/pg-county/%s/"><b>%s</b></a> %s</li>' % (c['slug'], c['id'], E(c['hit'])) for c in D.CASES),
+       pot_html, src('legistar') or 'Legistar', votes, sysg, dl_block())
+    write('/pg-county/', page('/pg-county/', "Prince George's County", body, "Every Prince George's County case: dollars, red flags, records and who can answer.",
+                              [('Home', '/'), ("Prince George's County", None)], '/pg-county/'))
+
+# ------------------------------------------------------------------ case pages
+def case_page(i, c):
+    prev = D.CASES[i - 1] if i > 0 else None
+    nxt = D.CASES[i + 1] if i + 1 < len(D.CASES) else None
+    ver = ''.join('<li>%s %s <span class="srcs">%s</span></li>' % (tag(l), E(t), ' '.join(src(r) for r in refs)) for t, l, refs in c['verified'])
+    extra = ''
+    if c.get('table'):
+        extra += '<div class="tablewrap"><table><thead><tr><th scope="col">Grantee</th><th scope="col">Audit</th><th scope="col">County grants reviewed</th><th scope="col">Report</th></tr></thead><tbody>%s</tbody></table></div>' % ''.join(
+            '<tr><th scope="row">%s</th><td>%s</td><td>%s</td><td>%s</td></tr>' % (E(a), E(b), E(m), src(k)) for a, b, m, k in c['table'])
+    if c.get('table2'):
+        ttl, hd, rows = c['table2']
+        extra += '<p class="small"><b>%s</b></p><div class="tablewrap"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
+            E(ttl), ''.join('<th scope="col">%s</th>' % E(h) for h in hd), ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % E(x) for x in r) for r in rows))
+    flags = ''.join('<div class="flag"><h3>%s</h3><p><b>What the record shows:</b> %s</p><p><b>Why it matters:</b> %s</p></div>' % (E(a), E(b), E(w)) for a, b, w in c['flags'])
+    rules = ''.join('<li><b>%s.</b> %s %s</li>' % (E(a), E(b), src(k) if k else '') for a, b, k in c['rules'])
+    right = ''.join('<li>%s</li>' % E(x) for x in c['right'])
+    wrong = ''.join('<li>%s</li>' % E(x) for x in c['wrong'])
+    recs = ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (E(a), E(TITLE.get(k, k)), E(first_contact(k))) for a, k in c['records'])
+    qs = ''.join('<li><span class="q">%s</span><span class="who">Ask: %s, %s</span></li>' % (E(q), E(TITLE.get(k, k)), E(first_contact(k))) for q, k in c['questions'])
+    their = ''.join('<li>%s</li>' % E(x) for x in c['their_side'])
+    more = ''.join('<li>%s</li>' % src(k) for k in c['links'] if k in D.L)
+    # records request letter, prefilled
+    by = {}
+    for a, k in c['records']: by.setdefault(k, []).append(a)
+    letters = ''
+    for k, items in by.items():
+        to = email_of(k)
+        subj = 'Maryland Public Information Act request: records about %s' % re.sub(r'\s*\(.*?\)','',c['who']).split(';')[0].replace('Payee: ','').strip()
+        bodytxt = ('Dear Custodian of Records,\n\nUnder the Maryland Public Information Act, General Provisions Article Section 4-101 and following, I request copies of these public records:\n'
+                   + ''.join('%d. %s\n' % (n, x) for n, x in enumerate(items, 1))
+                   + '\nTime period: July 1, 2023 to the present.\n\nI request a fee waiver under Section 4-206(e). These records concern how public money was awarded and spent, and I will share them with the public at no charge. If fees will exceed $50, please tell me first.\n\n'
+                   'If you withhold any record or part of one, please identify it, cite the exemption, and release every part that can be separated. If your office does not hold a record, please tell me which agency does. Electronic copies by email are preferred.\n\nThank you,\n[Your name]')
+        mailto = 'mailto:%s?subject=%s&body=%s' % (to, quote(subj), quote(bodytxt)) if to else ''
+        letters += '''<div class="letter"><h4>To: %s</h4><p class="small">%s</p><pre id="L-%s-%s">%s</pre>
+<div class="lbtns"><button class="btn btn-dark copy" data-target="L-%s-%s">Copy the letter</button>%s</div></div>''' % (
+            E(TITLE.get(k, k)), E(contact(k)), c['id'], k, E('Subject: ' + subj + '\n\n' + bodytxt), c['id'], k,
+            ('<a class="btn btn-ghost-dark" href="%s">Open in my email</a>' % E(mailto)) if mailto else '')
+    toc = [('show', 'What the records show'), ('flags', 'Red flags'), ('rules', 'Rules that apply'), ('know', 'How we would know'),
+           ('records', 'Records that would settle it'), ('questions', 'Open questions'), ('theirs', 'Their side'), ('act', 'What you can do')]
+    tochtml = ''.join('<li><a href="#%s">%s</a></li>' % (a, t) for a, t in toc)
+    body = '''
+<section class="hero hero-sm hero-case"><div class="wrap">
+<p class="kick">Case %s &middot; %s</p><h1>%s</h1>
+<p class="who"><b>Who:</b> %s</p>
+<div class="bignum"><span class="n">%s</span> %s<p class="small">%s</p></div>
+<p class="lead"><b>Why it matters to residents:</b> %s</p>
+<div class="herobtns"><a class="btn btn-gold" href="#act">What can I do?</a><button class="btn btn-ghost share" data-title="%s">Share this case</button></div>
+</div></section>
+<div class="wrap casegrid">
+<aside class="toc" aria-label="On this page"><p class="kick">On this page</p><ol>%s</ol>
+<p class="small">Open since: <b>%s</b></p></aside>
+<div class="casebody">
+<section id="show"><h2>What the records show</h2><ul class="ver">%s</ul>%s</section>
+<section id="flags"><h2>Red flags</h2><p class="small">A red flag is a reason to ask, not a finding.</p>%s</section>
+<section id="rules"><h2>The rules that apply</h2><ul class="list">%s</ul><p class="small">General information, not legal advice. Read the source.</p></section>
+<section id="know"><h2>How we would know</h2><div class="know"><div class="ok"><h3>If the money was handled right, these records exist</h3><ul>%s</ul></div>
+<div class="bad"><h3>Signs of waste, mismanagement or fraud</h3><ul>%s</ul></div></div>
+<p class="small">Who decides: an auditor, prosecutor, court or ethics board. This site does not.</p></section>
+<section id="records"><h2>Records that would settle it</h2><div class="tablewrap"><table><thead><tr><th scope="col">Record</th><th scope="col">Who holds it</th><th scope="col">Contact</th></tr></thead><tbody>%s</tbody></table></div></section>
+<section id="questions"><h2>Questions that need answers</h2><ol class="qs">%s</ol></section>
+<section id="theirs"><h2>Their side</h2><ul class="list">%s</ul></section>
+<section id="act" class="act"><h2>What you can do</h2>
+<ol class="actsteps"><li><b>Read one source yourself.</b> Open any linked record above and check the number.</li>
+<li><b>Ask one question.</b> Pick a question above and send it to the office listed. Reporters: that first call is yours.</li>
+<li><b>Request the records.</b> Use the ready letter below, in your own name. Save the date you sent it. The answer is due in 30 days.</li>
+<li><b>Share this case</b> with someone in Prince George's County.</li></ol>
+%s
+<p class="small">Day 10 (working days): the agency should tell you if it needs more time. Day 30: the answer is due. Day 45 with no answer: contact Maryland's Public Access Ombudsman, free, 410-576-6560.</p>
+</section>
+%s
+<nav class="pn" aria-label="Other cases">%s%s</nav>
+</div></div>''' % (c['id'], E(POT[c['id']]), E(c['title']), E(c['who']), money(c['dollars']), tag(c['dollars_label']), E(c['dollars_note']), E(c['hit']), E(c['title']),
+                    tochtml, SINCE[c['id']], ver, extra, flags, rules, right, wrong, recs, qs, their, letters,
+                    ('<section><h2>More documents for this case</h2><ul class="list">%s</ul></section>' % more) if more else '',
+                    ('<a href="/pg-county/%s/"><small>Previous</small>%s %s</a>' % (prev['slug'], prev['id'], E(prev['title']))) if prev else '<span></span>',
+                    ('<a class="nx" href="/pg-county/%s/"><small>Next</small>%s %s</a>' % (nxt['slug'], nxt['id'], E(nxt['title']))) if nxt else '<span></span>')
+    path = '/pg-county/%s/' % c['slug']
+    write(path, page(path, c['id'] + ': ' + c['title'], body, c['hit'], [('Home', '/'), ("Prince George's County", '/pg-county/'), (c['id'], None)], '/pg-county/'))
+
+
+from urllib.parse import quote
+
+# ------------------------------------------------------------------ learn / act / about / download
+def learn():
+    labs = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (tag(k), E(v[2])) for k, v in LAB.items())
+    law = ''.join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (E(a), E(b), src(k) if k else 'Maryland Code / Council records') for a, b, k in LAW)
+    rep = ''.join('<tr><th scope="row">%s</th><td>%s</td><td>%s</td></tr>' % (E(a), E(b), E(c)) for a, b, c in REPORT)
+    pots = ''.join('<h3>%s</h3><p>%s</p>' % (E(t), E(d)) for t, d in POTS)
+    body = '''<section class="hero hero-sm"><div class="wrap"><p class="kick">Learn</p><h1>How to read a case, and how county money moves</h1>
+<p class="lead">You do not need to be an auditor. You need the records, a calculator and the right question.</p></div></section>
+<div class="wrap prose">
+<h2 id="labels">What the labels mean</h2><div class="tablewrap"><table><tbody>%s</tbody></table></div>
+<h2>Four rules for using this site</h2><ul class="list">
+<li><b>Questions, not accusations.</b> A red flag is a reason to ask, not a finding.</li>
+<li><b>Cite the document, not this site.</b> Every source links to the original record. Open it and quote it.</li>
+<li><b>Check the date.</b> Facts are current as of %s. Records change.</li>
+<li><b>Ask the people named.</b> Each case lists who to ask and how to reach them.</li></ul>
+<h2 id="money">How county money moves</h2>%s
+<h2 id="law">Law library</h2><p class="small">General information, not legal advice. Read the source.</p><div class="tablewrap"><table><thead><tr><th scope="col">Law</th><th scope="col">What it says</th><th scope="col">Source</th></tr></thead><tbody>%s</tbody></table></div>
+<h2 id="report">Where to report</h2><div class="tablewrap"><table><thead><tr><th scope="col">Office</th><th scope="col">What it handles</th><th scope="col">Contact</th></tr></thead><tbody>%s</tbody></table></div>
+</div>''' % (labs, E(D.AS_OF), pots, law, rep)
+    write('/learn/', page('/learn/', 'Learn', body, 'How to read a Maryland Watch case, how county money moves, and the laws that apply.', [('Home', '/'), ('Learn', None)], '/learn/'))
+
+
+def act():
+    offices = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (E(TITLE.get(k, D.C[k][0])), E(D.C[k][1])) for k in ['council', 'law', 'finance', 'omb', 'health', 'housing', 'mncppc', 'ethics', 'portal'])
+    tpl = ('Subject: Maryland Public Information Act request: [records], [time period]\n\nDear Custodian of Records,\n\n'
+           'Under the Maryland Public Information Act, General Provisions Article Section 4-101 and following, I request copies of these public records:\n'
+           '1. [Record from the case page]\n2. [Record]\n\nTime period: [start date] to the present.\n\n'
+           'I request a fee waiver under Section 4-206(e). These records concern how public money was awarded and spent, and I will share them with the public at no charge. If fees will exceed $50, please tell me first.\n\n'
+           'If you withhold any record or part of one, please identify it, cite the exemption, and release every part that can be separated. If your office does not hold a record, please tell me which agency does. Electronic copies by email are preferred.\n\nThank you,\n[Your name]\n[Email]')
+    body = '''<section class="hero hero-sm"><div class="wrap"><p class="kick">Take action</p><h1>You don't need permission to ask for public records.</h1>
+<p class="lead">Every case page has a ready letter for its records. Here is the general version, the deadlines and where to send it.</p></div></section>
+<div class="wrap prose">
+<h2>1. Request the records</h2><p>Anyone can send this. Use your own name. Keep a copy and note the date you sent it.</p>
+<div class="letter"><pre id="L-gen">%s</pre><div class="lbtns"><button class="btn btn-dark copy" data-target="L-gen">Copy the letter</button></div></div>
+<h2>2. Track the clock</h2><ol class="timeline"><li><b>Day 10 (working days)</b> The agency should tell you if it needs more time.</li>
+<li><b>Day 30</b> The answer is due. No answer? Send a short follow-up citing your original date.</li>
+<li><b>Day 45</b> Still nothing? Contact Maryland's Public Access Ombudsman, free: 410-576-6560, <a href="https://piaombuds.maryland.gov/" target="_blank" rel="noopener">piaombuds.maryland.gov</a>.</li></ol>
+<h2>3. Where to send it</h2><div class="tablewrap"><table><thead><tr><th scope="col">Office</th><th scope="col">Contact</th></tr></thead><tbody>%s</tbody></table></div>
+<h2 id="volunteer">4. Help build your county's file</h2>
+<p>Maryland Watch grows one county at a time. If you live in Maryland and want to help track your county's money, email <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a> with your ZIP code.</p>
+<h2>5. Send us what you get</h2><p>Got records back? Send them to <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a> so the next version of the case file can include them.</p>
+</div>''' % (E(tpl), offices)
+    write('/act/', page('/act/', 'Take action', body, 'Request public records about county money in Maryland: the letter, the deadlines and where to send it.', [('Home', '/'), ('Take action', None)], '/act/'))
+
+
+def about():
+    body = '''<section class="hero hero-sm"><div class="wrap"><p class="kick">About</p><h1>Our job is public oversight.</h1></div></section>
+<div class="wrap prose">
+<p class="lead">We help the County Council, the County Executive and county agencies strengthen how public money is awarded, tracked and reported. We do it by asking for the records and sharing what we find.</p>
+<h2>How we work</h2><ul class="list">
+<li>Every claim is tied to a public record and labeled.</li>
+<li>Allegations stay allegations. We never call a named person corrupt or criminal unless a court, prosecutor, auditor or ethics board found it.</li>
+<li>Every case includes their side.</li>
+<li>Nothing is closed until paperwork proves it. A promise is not a fix.</li>
+<li>We leave out private individuals, home addresses, unverified tips and anything we cannot tie to a public record.</li>
+<li>Maryland Watch does not endorse candidates.</li></ul>
+<h2>Versions</h2><p>The downloadable case file is fixed once released. Corrections and new records go into the next version, with a list of what changed.</p>
+<h2>Who we are</h2><p>Maryland Watch was started by Lawrence Totimeh (Agent Kodak), a U.S. Army combat veteran and civic educator in Prince George's County. The PG County Watch Division is its first county team.</p>
+<h2>Contact</h2><p>Corrections, records and questions: <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a></p>
+</div>'''
+    write('/about/', page('/about/', 'About', body, 'Maryland Watch is a public oversight project tracking county money across Maryland.', [('Home', '/'), ('About', None)], '/about/'))
+
+
+def notfound():
+    body = '<section class="hero hero-sm"><div class="wrap"><h1>Page not found</h1><p class="lead">That page moved or never existed.</p><a class="btn btn-gold" href="/">Go to the home page</a></div></section>'
+    write('/404.html', page('/404.html', 'Page not found', body))
+
+
+def assets():
+    os.makedirs(OUT + '/assets', exist_ok=True)
+    os.makedirs(OUT + '/files', exist_ok=True)
+    shutil.copy(os.path.join(HERE, 'site.css'), OUT + '/assets/site.css')
+    shutil.copy(os.path.join(HERE, 'site.js'), OUT + '/assets/site.js')
+    shutil.copy(os.path.join(HERE, 'anton-latin-400-normal.woff'), OUT + '/assets/anton.woff')
+    open(OUT + '/assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111"/><rect x="5" y="5" width="11" height="11" fill="#F2B705"/><rect x="16" y="5" width="11" height="11" fill="#C8102E"/><rect x="5" y="16" width="11" height="11" fill="#C8102E"/><rect x="16" y="16" width="11" height="11" fill="#F2B705"/></svg>')
+    if os.path.exists(PDF_SRC): shutil.copy(PDF_SRC, OUT + '/files/' + PDF_NAME)
+    urls = ['/', '/pg-county/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
+    open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>%s%s</loc></url>' % (SITE, u) for u in urls) + '</urlset>')
+    open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
+    open(OUT + '/CNAME', 'w').write('marylandwatch.org\n')
+    open(OUT + '/.nojekyll', 'w').write('')
+    json.dump({'as_of': D.AS_OF, 'county': 'pg-county', 'cases': D.CASES}, open(OUT + '/files/pg-county-cases.json', 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    if os.path.exists(OUT): shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    assets(); home(); county(); learn(); act(); about(); notfound()
+    for i, c in enumerate(D.CASES): case_page(i, c)
+    print('built', sum(len(f) for _, _, f in os.walk(OUT)), 'files')
