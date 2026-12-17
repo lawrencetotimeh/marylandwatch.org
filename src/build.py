@@ -4,6 +4,8 @@ import sys, os, shutil, html, json, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import cases as D
 import council as K
+import hashlib
+VER = hashlib.md5(open(os.path.join(HERE,'site.css'),'rb').read()+open(os.path.join(HERE,'site.js'),'rb').read()).hexdigest()[:8]
 
 OUT = os.path.join(HERE, '..', 'docs')
 FORM_URL = ''   # Google Form link. Empty = download button points straight at the PDF.
@@ -142,7 +144,7 @@ def page(path, title, body, desc='', crumbs=None, active=''):
 <title>%s</title><meta name="description" content="%s">
 <meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">
 <meta property="og:url" content="%s%s"><meta name="theme-color" content="#111111">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v=%s">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="flagbar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -159,8 +161,8 @@ def page(path, title, body, desc='', crumbs=None, active=''):
 <p>Maryland Watch is a public oversight project. It does not endorse candidates. Send corrections or records: <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a></p>
 <p class="small">The power of the people is greater than the people in power.</p>
 </div></footer>
-<script src="/assets/site.js" defer></script>
-</body></html>''' % (E(full_title), E(desc), E(full_title), E(desc), SITE, path, navh, DL_HREF, crumb, body, E(D.AS_OF))
+<script src="/assets/site.js?v=%s" defer></script>
+</body></html>''' % (E(full_title), E(desc), E(full_title), E(desc), SITE, path, VER, navh, DL_HREF, crumb, body, E(D.AS_OF), VER)
 
 
 def write(path, doc):
