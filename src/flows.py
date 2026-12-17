@@ -98,7 +98,7 @@ MAP = {
          ('mn', 'cb098', '$925K', 'plan', 'CB-098-2025 moved $925,000 of M-NCPPC special grant money to the County Council.', ['cb098s'], 'show'),
          ('cb098', 'pilot', '$925K', 'plan', 'The FY2026 County and M-NCPPC agreement set aside $925,000 for a Council recreation pilot. Same amount; the records do not yet prove it is the same money.', ['mou26'], 'show'),
          ('pilot', 'ecf', '$925K', 'paid', 'NBC4 reported the Council paid the foundation $925,000 in January 2026.', ['nbc1001'], 'show'),
-         ('ecf', 'spent', '$2.45M', 'unknown', 'Paid out, with no public line-item report of what it bought. The County Auditor review has no due date.', ['ce1204'], 'records'),
+         ('ecf', 'spent', '$2.45M', 'unknown', 'Paid out, with no public line-item report of what it paid for. The County Auditor review has no due date.', ['ce1204'], 'records'),
          ('ecf', 'ret', '$9.77M', 'returned', 'Returned Oct. 22 ($7,635,000) and Dec. 4, 2026 ($2,139,595.53).', ['ce1204'], 'show'),
          ('ecf', 'held', '$600K', 'held', 'Kept for "documented project obligations and closeout costs." No list, no return date.', ['ce1204'], 'flags')]),
  'PG-02': dict(yoff={2: 110},

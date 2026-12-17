@@ -193,7 +193,7 @@ def home():
 <div class="herobtns"><a class="btn btn-gold btn-lg" href="/pg-county/">Start with Prince George's County</a><a class="btn btn-ghost btn-lg" href="%s">Download the case file</a></div>
 </div></section>
 
-<section class="wrap counties" aria-labelledby="ch"><h2 id="ch">Pick a county</h2>
+<section class="wrap counties" aria-labelledby="ch"><h2 id="ch">Pick a county and follow the money</h2>
 <div class="tabs" role="list">%s%s</div>
 <p class="small">Prince George's County is live. The other 23 jurisdictions are next. Want to help build your county's file? <a href="/act/#volunteer">Here's how.</a></p>
 </section>
