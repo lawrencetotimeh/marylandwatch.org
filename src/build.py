@@ -438,7 +438,7 @@ def case_page(i, c):
 %s
 <nav class="pn" aria-label="Other cases">%s%s</nav>
 </div></div>''' % (c['id'], E(POT[c['id']]), E(c['title']), E(c['who']), district_chip(CASE_DISTRICT.get(c['id'])) + ('<p class="ochips"><span>Offices involved:</span> %s</p>' % ' '.join('<a href="/pg-county/offices/#%s">%s</a>' % (k, E(n)) for k, n in O.case_offices(c['id']))), money(c['dollars']), tag(c['dollars_label']), E(c['dollars_note']), E(c['hit']), E(c['title']),
-                    plain_html(c['id']) + map_html(c['id']), tochtml, SINCE[c['id']], ver, extra, timeline_html(c['id']) + recon_html(c['id']), vsec, flags, rules, right, wrong, recs, qs, their, letters,
+                    map_html(c['id']), tochtml, SINCE[c['id']], ver, extra, timeline_html(c['id']) + recon_html(c['id']), vsec, flags, rules, right, wrong, recs, qs, their, letters,
                     ('<section><h2>More documents for this case</h2><ul class="list">%s</ul></section>' % more) if more else '',
                     ('<a href="/pg-county/%s/"><small>Previous</small>%s %s</a>' % (prev['slug'], prev['id'], E(prev['title']))) if prev else '<span></span>',
                     ('<a class="nx" href="/pg-county/%s/"><small>Next</small>%s %s</a>' % (nxt['slug'], nxt['id'], E(nxt['title']))) if nxt else '<span></span>')
