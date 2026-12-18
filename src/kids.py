@@ -9,7 +9,7 @@ L = {'cb33': ('Council Bill CB-033-2015 (Legistar)', 'https://princegeorgescount
  'cr26': ('County Council budget review, Board of Education, FY2026', 'https://pgccouncil.us/DocumentCenter/View/12953'),
  'moe25': ('MSDE Local Maintenance of Effort report, fiscal year 2025', 'https://dlslibrary.state.md.us/publications/Exec/MSDE/ED5-235(n)_2025.pdf'),
  'ola25': ('Maryland Office of Legislative Audits, PGCPS audit, March 2025', 'https://dls.maryland.gov/pubs/prod/NoPblTabPDF/PGCPS25.pdf'),
- 'oige': ('Maryland Inspector General for Education, Investigation Summary 25-0003-I', 'https://oige.maryland.gov/wp-content/uploads/sites/18/2026/10/Investigation-Summary-25-0003-I-with-PGCPS-Response-10.28.26.pdf'),
+ 'oige': ('Maryland Inspector General for Education, Investigation Summary 25-0003-I (listed on the Inspector General site as 26-0013-I)', 'https://oige.maryland.gov/wp-content/uploads/sites/18/2026/10/Investigation-Summary-25-0003-I-with-PGCPS-Response-10.28.26.pdf'),
  'acfr': ('PGCPS Annual Comprehensive Financial Report, FY2026, page 28 (pgcps.org)', 'https://www.pgcps.org/'),
  'q1': ('Maryland State Board of Elections, 2018 general election, Question 1', 'https://elections.maryland.gov/elections/2018/results/general/gen_qresults_2018_2_00_1.html'),
  'dls27': ("MD Dept. of Legislative Services, State Aid to Prince George's County, Fiscal 2027 (dls.maryland.gov)", 'https://dls.maryland.gov/')}
