@@ -150,12 +150,12 @@ def page(path, title, body, desc='', crumbs=None, active='', og='default'):
 <title>%s</title><meta name="description" content="%s">
 <meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">
 <meta property="og:url" content="%s%s"><meta property="og:image" content="%s/assets/og/%s.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#111111">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v=%s">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css?v=%s">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="flagbar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <header class="top"><div class="wrap topin">
-<a class="brand" href="/"><span class="mark" aria-hidden="true"></span><span><b>MARYLAND WATCH</b><small>Follow the money, county by county</small></span></a>
+<a class="brand" href="/"><img class="mark" src="/assets/brand/mark.svg" alt="" width="30" height="33"><span><b>MARYLAND WATCH</b><small>PG County Watch Division</small></span></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" class="nav" aria-label="Main">%s<a class="btn btn-gold navdl" href="%s">Get the case file</a></nav>
 </div></header>
@@ -747,7 +747,8 @@ def assets():
     shutil.copy(os.path.join(HERE, 'site.css'), OUT + '/assets/site.css')
     shutil.copy(os.path.join(HERE, 'site.js'), OUT + '/assets/site.js')
     shutil.copy(os.path.join(HERE, 'anton-latin-400-normal.woff'), OUT + '/assets/anton.woff')
-    open(OUT + '/assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111"/><rect x="5" y="5" width="11" height="11" fill="#F2B705"/><rect x="16" y="5" width="11" height="11" fill="#C8102E"/><rect x="5" y="16" width="11" height="11" fill="#C8102E"/><rect x="16" y="16" width="11" height="11" fill="#F2B705"/></svg>')
+    shutil.copytree(os.path.join(HERE, 'brand'), OUT + '/assets/brand')
+    shutil.copy(os.path.join(HERE, 'brand', 'favicon.svg'), OUT + '/assets/favicon.svg')
     if os.path.exists(PDF_SRC): shutil.copy(PDF_SRC, OUT + '/files/' + PDF_NAME)
     urls = ['/', '/pg-county/', '/pg-county/schools/', '/pg-county/kids-money/', '/pg-county/council/', '/pg-county/offices/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
     open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>%s%s</loc></url>' % (SITE, u) for u in urls) + '</urlset>')
