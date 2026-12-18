@@ -2,16 +2,16 @@
 # Labels: V verified in a public record, M our math, W their words.
 L = {'cb33': ('Council Bill CB-033-2015 (Legistar)', 'https://princegeorgescountymd.legistar.com/gateway.aspx?m=l&id=/matter.aspx?key=7422'),
  'cb32': ('Council Bill CB-032-2024 (Legistar)', 'https://princegeorgescountymd.legistar.com/gateway.aspx?m=l&id=/matter.aspx?key=16822'),
- 'bb26': ('County FY2026 Approved Budget, Revenues chapter (county budget office)', 'https://www.princegeorgescountymd.gov/departments-offices/management-budget'),
+ 'bb26': ('County FY2026 Approved Budget, Revenues chapter', 'https://www.princegeorgescountymd.gov/sites/default/files/media-document/Revenues_6.pdf'),
  'bb24': ('County FY2024 Approved Budget, Revenues chapter (county budget office)', 'https://www.princegeorgescountymd.gov/departments-offices/management-budget'),
- 'bb27': ('County FY2027 Proposed Budget, Revenues chapter (county budget office)', 'https://www.princegeorgescountymd.gov/departments-offices/management-budget'),
+ 'bb27': ('County FY2027 Proposed Budget, Revenues chapter', 'https://www.princegeorgescountymd.gov/sites/default/files/media-document/Revenues_7.pdf'),
  'cr27': ('County Council budget review, Board of Education, FY2027 (pgccouncil.us)', 'https://pgccouncil.us/'),
- 'cr26': ('County Council budget review, Board of Education, FY2026 (pgccouncil.us)', 'https://pgccouncil.us/'),
- 'moe25': ('MSDE Local Maintenance of Effort annual report, FY2025 (Maryland DLS Library)', 'https://dlslibrary.state.md.us/'),
- 'ola25': ('Maryland Office of Legislative Audits, PGCPS audit, 2025 (ola.maryland.gov)', 'https://ola.maryland.gov/'),
+ 'cr26': ('County Council budget review, Board of Education, FY2026', 'https://pgccouncil.us/DocumentCenter/View/12953'),
+ 'moe25': ('MSDE Local Maintenance of Effort report, fiscal year 2025', 'https://dlslibrary.state.md.us/publications/Exec/MSDE/ED5-235(n)_2025.pdf'),
+ 'ola25': ('Maryland Office of Legislative Audits, PGCPS audit, March 2025', 'https://dls.maryland.gov/pubs/prod/NoPblTabPDF/PGCPS25.pdf'),
  'oige': ('Maryland Inspector General for Education, Investigation Summary 25-0003-I', 'https://oige.maryland.gov/wp-content/uploads/sites/18/2026/10/Investigation-Summary-25-0003-I-with-PGCPS-Response-10.28.26.pdf'),
  'acfr': ('PGCPS Annual Comprehensive Financial Report, FY2026, page 28 (pgcps.org)', 'https://www.pgcps.org/'),
- 'q1': ('Maryland State Board of Elections, 2018 general election, Question 1', 'https://elections.maryland.gov/'),
+ 'q1': ('Maryland State Board of Elections, 2018 general election, Question 1', 'https://elections.maryland.gov/elections/2018/results/general/gen_qresults_2018_2_00_1.html'),
  'dls27': ("MD Dept. of Legislative Services, State Aid to Prince George's County, Fiscal 2027 (dls.maryland.gov)", 'https://dls.maryland.gov/')}
 STORY = [
  "The casino is paying. Prince George's County got about $33 million last year from slots and table games at MGM National Harbor.",

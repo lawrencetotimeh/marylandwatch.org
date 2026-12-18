@@ -1,9 +1,9 @@
 # PGCPS page data. Built Dec 17, 2026 from the private four-test scorecard. Only flags marked READY are here.
 L = {
  'roof': ('Inspector General for Education, case 25-0003-I, Oct. 28, 2026, with PGCPS response', 'https://oige.maryland.gov/wp-content/uploads/sites/18/2026/10/Investigation-Summary-25-0003-I-with-PGCPS-Response-10.28.26.pdf'),
- 'ochoa': ('Inspector General for Education, case 22-0013-I, March 4, 2026 (oige.maryland.gov)', 'https://oige.maryland.gov/'),
- 'ola': ('Maryland Office of Legislative Audits, PGCPS Financial Management Practices Audit, March 2025 (ola.maryland.gov)', 'https://ola.maryland.gov/'),
- 'prog': ('PGCPS progress report on the state audit, Oct. 1, 2026 (pgcps.org)', 'https://www.pgcps.org/'),
+ 'ochoa': ('Inspector General for Education, case 22-0013-I, March 4, 2026', 'https://oige.maryland.gov/wp-content/uploads/sites/18/2026/03/OIGE-Case-22-0013-I-PGCPS-Report-03042026-Transmittal-and-Synopsis-FINAL-03042026.pdf'),
+ 'ola': ('Maryland Office of Legislative Audits, PGCPS Financial Management Practices Audit, March 2025', 'https://dls.maryland.gov/pubs/prod/NoPblTabPDF/PGCPS25.pdf'),
+ 'prog': ('PGCPS progress report on the state audit, Oct. 1, 2026', 'https://www.pgcps.org/offices/ograc/office-of-legislative-audits-report-progress-updates/quarterly-progress-report--ola-audit-remedial-measures-as-of-october-1-2026'),
  'acfr': ('PGCPS Annual Comprehensive Financial Report, FY2026, and auditor management letters (pgcps.org)', 'https://www.pgcps.org/'),
  'boe': ('Board of Education papers, June 11 and June 25, 2026 (PGCPS board portal)', 'https://www.pgcps.org/'),
  'cr': ('County Council budget reviews, Board of Education, FY2026 and FY2027 (pgccouncil.us)', 'https://pgccouncil.us/'),
