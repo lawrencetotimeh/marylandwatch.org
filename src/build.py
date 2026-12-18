@@ -142,7 +142,7 @@ def page(path, title, body, desc='', crumbs=None, active='', og='default'):
     if crumbs:
         crumb = '<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>' + ''.join(
             ('<li><a href="%s">%s</a></li>' % (E(h), E(t))) if h else '<li aria-current="page">%s</li>' % E(t) for t, h in crumbs) + '</ol></nav>'
-    nav = [('/pg-county/', 'Counties'), ('/pg-county/schools/', 'Schools'), ('/pg-county/council/', 'Council'), ('/pg-county/offices/', 'Offices'), ('/learn/', 'Learn'), ('/act/', 'Take action'), ('/about/', 'About')]
+    nav = [('/pg-county/', 'Counties'), ('/pg-county/schools/', 'PGCPS'), ('/pg-county/council/', 'Council'), ('/pg-county/offices/', 'Offices'), ('/learn/', 'Learn'), ('/act/', 'Take action'), ('/about/', 'About')]
     navh = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in nav)
     full_title = (title + ' | Maryland Watch') if title != 'Maryland Watch' else 'Maryland Watch: follow the money in Maryland counties'
     return '''<!doctype html>
@@ -684,7 +684,7 @@ def kids_money():
 </div></div>
 <div class="actbar" role="region" aria-label="Take action"><a class="btn btn-gold" href="tel:+13019523700">Call the Council</a><button class="btn btn-ghost share" data-title="What happened to the kids' money for school?">Share</button></div>""" % (tag('M'), story, tochtml, tl, money_rows, who, ks('cb33'), ks('cb32'), ks('moe25'), ks('q1'), recs, qs, their, letters)
     path = '/pg-county/kids-money/'
-    write(path, page(path, "What happened to the kids' money for school?", body, "The county's own law says casino money must add to what schools get. Its own books count it inside the legal minimum.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ('Schools', '/pg-county/schools/'), ("The kids' money", None)], '/pg-county/schools/', og='kids-money'))
+    write(path, page(path, "What happened to the kids' money for school?", body, "The county's own law says casino money must add to what schools get. Its own books count it inside the legal minimum.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ('PGCPS', '/pg-county/schools/'), ("The kids' money", None)], '/pg-county/schools/', og='kids-money'))
 
 
 def schools_page():
@@ -716,7 +716,7 @@ def schools_page():
 <div class="wrap casegrid">
 <aside class="toc" aria-label="On this page"><p class="kick">On this page</p><ol>%s</ol>
 <p class="small">Open since: <b>Dec. 17, 2026</b></p></aside>
-<div class="casebody">
+<div class="casebody" data-acc-open="View PGCPS red flags" data-acc-close="Hide PGCPS red flags">
 <div class="openbox" role="note"><p class="obh">Status: OPEN. Not cleared.</p><p>A finding by an auditor or an Inspector General is their finding. It is not a criminal charge, and nobody named or unnamed here is accused of a crime. Each item stays open until the paperwork that closes it is public.</p></div>
 %s
 <section id="pattern"><h2>The pattern</h2><p>Three official sources, at three different times, describe the same weak spots.</p><ol class="qs">%s</ol>
@@ -730,7 +730,7 @@ def schools_page():
 <li><b>Share this page</b> with a teacher or a parent in Prince George's County.</li></ol></section>
 </div></div>""" % (n, tag('V'), tochtml, secs, ''.join('<li>%s</li>' % E(x) for x in S.PATTERN))
     path = '/pg-county/schools/'
-    write(path, page(path, 'PGCPS: what the auditors already found', body, "Red flags in Prince George's County Public Schools spending, each from a state audit, an Inspector General report or the school system's own books.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ('Schools', None)], '/pg-county/schools/'))
+    write(path, page(path, 'PGCPS: what the auditors already found', body, "Red flags in Prince George's County Public Schools spending, each from a state audit, an Inspector General report or the school system's own books.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ('PGCPS', None)], '/pg-county/schools/'))
 
 
 def notfound():
