@@ -70,3 +70,6 @@ THEIRS = [
  ('V', 'The county met the state\'s legal minimum for school funding in fiscal year 2025 and paid about $55.7 million above it in fiscal year 2026.', ['moe25']),
  ('W', 'PGCPS lists the end of federal relief money, rising costs, falling enrollment and a $102 million pay investment as causes of its budget gap.', []),
 ]
+
+# which office gets which request (keys from cases.C); PGCPS item has no verified records contact yet
+ASK = {'omb': [0, 3], 'law': [1], 'council': [2]}

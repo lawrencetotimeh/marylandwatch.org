@@ -621,6 +621,19 @@ def kids_money():
     recs = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (E(a), E(b)) for a, b in K.RECORDS)
     qs = ''.join('<li>%s</li>' % E(q) for q in K.QUESTIONS)
     their = ''.join('<li>%s %s <span class="srcs">%s</span></li>' % (tag(l), E(t), ' '.join(ks(r) for r in refs)) for l, t, refs in K.THEIRS)
+    letters = ''
+    for k, idx in K.ASK.items():
+        to = email_of(k)
+        subj = 'Maryland Public Information Act request: casino money and school funding'
+        bodytxt = ('Dear Custodian of Records,\n\nUnder the Maryland Public Information Act, General Provisions Article Section 4-101 and following, I request copies of these public records:\n'
+                   + ''.join('%d. %s\n' % (n, K.RECORDS[i][0]) for n, i in enumerate(idx, 1))
+                   + '\nTime period: July 1, 2023 to the present, unless the item says otherwise.\n\nI request a fee waiver under Section 4-206(e). These records concern how public money for schools was counted and spent, and I will share them with the public at no charge. If fees will exceed $50, please tell me first.\n\n'
+                   'If you withhold any record or part of one, please identify it, cite the exemption, and release every part that can be separated. If your office does not hold a record, please tell me which agency does. Electronic copies by email are preferred.\n\nThank you,\n[Your name]')
+        mailto = 'mailto:%s?subject=%s&body=%s' % (to, quote(subj), quote(bodytxt)) if to else ''
+        letters += '''<div class="letter"><h4>To: %s</h4><p class="small">%s</p><pre id="L-KM-%s">%s</pre>
+<div class="lbtns"><button class="btn btn-dark copy" data-target="L-KM-%s">Copy the letter</button>%s</div></div>''' % (
+            E(TITLE.get(k, k)), E(contact(k)), k, E('Subject: ' + subj + '\n\n' + bodytxt), k,
+            ('<a class="btn btn-ghost-dark" href="%s">Open in my email</a>' % E(mailto)) if mailto else '')
     toc = [('story', 'The story'), ('timeline', 'Timeline'), ('money', 'The money'), ('who', 'Who did what'), ('rules', 'The rules that apply'), ('records', 'Records that would settle it'), ('questions', 'Open questions'), ('theirs', 'Their side'), ('fixes', 'Five fixes'), ('act', 'What you can do')]
     tochtml = ''.join('<li><a href="#%s">%s</a></li>' % (a, t) for a, t in toc)
     body = """
@@ -658,11 +671,14 @@ def kids_money():
 <section id="act" class="act"><h2>What you can do</h2>
 <ol class="actsteps"><li><b>Read one source yourself.</b> Open any linked record above and check the number.</li>
 <li><b>Call the County Council</b> at <a href="tel:+13019523700">301-952-3700</a> and ask one question: is casino money on top of the legal minimum, or inside it?</li>
-<li><b>Request the information.</b> Email <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a> and we will send you the sources behind this page.</li>
-<li><b>Share this page</b> with a teacher or a parent in Prince George's County.</li></ol></section>
+<li><b>Request the records from the county.</b> Use a ready letter below, in your own name. It goes straight to the county office that holds the records. The answer is due in 30 days.</li>
+<li><b>Take it higher.</b> Misuse of state money: Maryland Office of Legislative Audits fraud hotline, 1-877-FRAUD-11. Misconduct by public officials: Maryland Office of the State Prosecutor, osp.maryland.gov.</li>
+<li><b>Share this page</b> with a teacher or a parent in Prince George's County.</li></ol>
+%s
+<p class="small">Day 10 (working days): the agency should tell you if it needs more time. Day 30: the answer is due. Day 45 with no answer: contact Maryland's Public Access Ombudsman, free, 410-576-6560.</p></section>
 <section><h2>Related cases</h2><ul class="list"><li><a href="/pg-county/second-district-cdc/">Second District CDC and casino local impact money</a></li><li><a href="/pg-county/cr-060-victory-church/">CR-060: $4 million in casino money</a></li><li><a href="/pg-county/joans-house/">Joan's House</a></li><li><a href="/pg-county/council/">County Council: seats and key votes</a></li></ul></section>
 </div></div>
-<div class="actbar" role="region" aria-label="Take action"><a class="btn btn-gold" href="tel:+13019523700">Call the Council</a><button class="btn btn-ghost share" data-title="What happened to the kids' money for school?">Share</button></div>""" % (tag('M'), story, tochtml, tl, money_rows, who, ks('cb33'), ks('cb32'), ks('moe25'), ks('q1'), recs, qs, their)
+<div class="actbar" role="region" aria-label="Take action"><a class="btn btn-gold" href="tel:+13019523700">Call the Council</a><button class="btn btn-ghost share" data-title="What happened to the kids' money for school?">Share</button></div>""" % (tag('M'), story, tochtml, tl, money_rows, who, ks('cb33'), ks('cb32'), ks('moe25'), ks('q1'), recs, qs, their, letters)
     path = '/pg-county/kids-money/'
     write(path, page(path, "What happened to the kids' money for school?", body, "The county's own law says casino money must add to what schools get. Its own books count it inside the legal minimum.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ("The kids' money", None)], '/pg-county/', og='kids-money'))
 
