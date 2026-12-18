@@ -1,20 +1,18 @@
 # "What happened to the kids' money for school?" page data. Built Dec 17, 2026.
 # Labels: V verified in a public record, M our math, W their words.
-L = {
- 'cb33': ('Council Bill CB-33-2015 (Legistar)', 'https://princegeorgescountymd.legistar.com/LegislationDetail.aspx?ID=2467285&GUID=8A261F09-EBA2-44E7-9C37-95AFEA006326'),
- 'cb32': ('Council Bill CB-032-2024 (Legistar)', 'https://princegeorgescountymd.legistar.com/LegislationDetail.aspx?ID=6634558&GUID=0F57BB48-8EEA-406E-9A31-9A7A3DB9C7E8'),
- 'bb26': ('County FY2026 Approved Budget, Revenues', 'https://www.princegeorgescountymd.gov/sites/default/files/media-document/Revenues_6.pdf'),
- 'bb24': ('County FY2024 Approved Budget, Revenues', 'https://www.princegeorgescountymd.gov/sites/default/files/media-document/Revenues_0.pdf'),
- 'bb27': ('County FY2027 Proposed Budget, Revenues', 'https://www.princegeorgescountymd.gov/sites/default/files/media-document/Revenues_7.pdf'),
- 'cr27': ('County Council review of the school budget, FY2027', 'https://pgccouncil.us/DocumentCenter/View/14994'),
- 'cr26': ('County Council review of the school budget, FY2026', 'https://pgccouncil.us/DocumentCenter/View/12953'),
- 'moe25': ('MSDE Maintenance of Effort report, fiscal year 2025', 'https://dlslibrary.state.md.us/publications/Exec/MSDE/ED5-235(n)_2025.pdf'),
- 'ola25': ('Maryland Office of Legislative Audits, PGCPS audit, March 2025', 'https://dls.maryland.gov/pubs/prod/NoPblTabPDF/PGCPS25.pdf'),
- 'oige': ('Maryland Inspector General for Education, case 25-0003-I', 'https://oige.maryland.gov/'),
- 'acfr': ('PGCPS Annual Comprehensive Financial Report, FY2026', 'https://www.pgcps.org/offices/budget-and-management-services'),
- 'q1': ('Maryland State Board of Elections, 2018 Question 1', 'https://elections.maryland.gov/elections/2018/results/general/gen_qresults_2018_2_00_1.html'),
- 'dls27': ("MD Dept. of Legislative Services, State Aid to Prince George's County, Fiscal 2027", 'https://dls.maryland.gov/pubs/prod/NoPblTabPDF/PrinceGeorgesCounty.pdf'),
-}
+L = {'cb33': ('Council Bill CB-033-2015 (Legistar)', 'https://princegeorgescountymd.legistar.com/gateway.aspx?m=l&id=/matter.aspx?key=7422'),
+ 'cb32': ('Council Bill CB-032-2024 (Legistar)', 'https://princegeorgescountymd.legistar.com/gateway.aspx?m=l&id=/matter.aspx?key=16822'),
+ 'bb26': ('County FY2026 Approved Budget, Revenues chapter (county budget office)', 'https://www.princegeorgescountymd.gov/departments-offices/management-budget'),
+ 'bb24': ('County FY2024 Approved Budget, Revenues chapter (county budget office)', 'https://www.princegeorgescountymd.gov/departments-offices/management-budget'),
+ 'bb27': ('County FY2027 Proposed Budget, Revenues chapter (county budget office)', 'https://www.princegeorgescountymd.gov/departments-offices/management-budget'),
+ 'cr27': ('County Council budget review, Board of Education, FY2027 (pgccouncil.us)', 'https://pgccouncil.us/'),
+ 'cr26': ('County Council budget review, Board of Education, FY2026 (pgccouncil.us)', 'https://pgccouncil.us/'),
+ 'moe25': ('MSDE Local Maintenance of Effort annual report, FY2025 (Maryland DLS Library)', 'https://dlslibrary.state.md.us/'),
+ 'ola25': ('Maryland Office of Legislative Audits, PGCPS audit, 2025 (ola.maryland.gov)', 'https://ola.maryland.gov/'),
+ 'oige': ('Maryland Inspector General for Education, Investigation Summary 25-0003-I', 'https://oige.maryland.gov/wp-content/uploads/sites/18/2026/10/Investigation-Summary-25-0003-I-with-PGCPS-Response-10.28.26.pdf'),
+ 'acfr': ('PGCPS Annual Comprehensive Financial Report, FY2026, page 28 (pgcps.org)', 'https://www.pgcps.org/'),
+ 'q1': ('Maryland State Board of Elections, 2018 general election, Question 1', 'https://elections.maryland.gov/'),
+ 'dls27': ("MD Dept. of Legislative Services, State Aid to Prince George's County, Fiscal 2027 (dls.maryland.gov)", 'https://dls.maryland.gov/')}
 STORY = [
  "The casino is paying. Prince George's County got about $33 million last year from slots and table games at MGM National Harbor.",
  "In 2015 the County Council passed a law, 9 to 0. Half of the county's casino money goes to education. And that money \"shall be used to supplement, not supplant\" what the schools, the community college and the library already get. Supplement means add to. Supplant means replace.",
