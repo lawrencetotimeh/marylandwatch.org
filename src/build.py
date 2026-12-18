@@ -648,7 +648,7 @@ def kids_money():
 </ul><p class="small">General information, not legal advice. Read the source. We have not confirmed whether Section 2 of the 2015 law is still in force after later amendments.</p></section>
 <section id="records"><h2>Records that would settle it</h2><div class="tablewrap"><table><thead><tr><th scope="col">Record</th><th scope="col">Who holds it</th></tr></thead><tbody>%s</tbody></table></div></section>
 <section id="questions"><h2>Questions that need answers</h2><ol class="qs">%s</ol></section>
-<section id="theirs"><h2>Their side</h2><ul class="list">%s</ul></section>
+<section id="theirs"><h2>Their side</h2><ul class="list">%s</ul><p class="small">These are public servants. The answers are theirs to give, on the record, to the people who pay for the schools. When they put one on the record, it goes here.</p></section>
 <section id="fixes"><h2>Five fixes</h2><p class="small">These are Maryland Watch recommendations, not findings.</p><ol class="qs">
 <li>Casino money on top of the legal minimum, shown in the county budget every year.</li>
 <li>No cooperative or sole source school contract without a written price check, posted online.</li>
