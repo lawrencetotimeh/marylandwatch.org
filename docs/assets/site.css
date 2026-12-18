@@ -206,3 +206,21 @@ table.recon tbody tr:last-child th,table.recon tbody tr:last-child td{font-weigh
 .actbar .btn{flex:1;min-height:50px;white-space:nowrap;padding:12px 10px}main:has(.actbar)+.foot{padding-bottom:120px}.tablewrap:has(.moneyt){overflow-x:visible}
 }
 @media print{.actbar{display:none!important}}
+/* accordion sections */
+.hasacc .acc{border-top:2px solid var(--line);scroll-margin-top:90px}.hasacc .acc:last-of-type{border-bottom:2px solid var(--line)}
+.hasacc .acct{margin:0}.acch{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:14px 4px;cursor:pointer;font:inherit;color:inherit}
+.acch:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.acch:hover{color:var(--red-d)}
+.chev{flex:none;width:14px;height:14px;border-right:4px solid var(--ink);border-bottom:4px solid var(--ink);transform:rotate(45deg);transition:transform .25s ease;margin:0 10px 6px 0}
+.acc.open .chev{transform:rotate(-135deg);margin-bottom:-6px}
+.accbody{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
+.acc.open>.accbody,.acc.open>h2+.accbody{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease,visibility 0s}
+.accin{overflow:hidden;min-height:0}.acc.open .accin{padding-bottom:18px}.acc.snap .accbody{transition:none}
+.acc.act{padding-left:16px;padding-right:16px}
+.accall{all:unset;cursor:pointer;display:inline-block;margin:6px 0 10px;padding:10px 0;font:700 16px/1.2 var(--body);color:#0b5cab;text-decoration:underline}.accall:focus-visible{outline:3px solid var(--gold)}
+.jumpbar{position:fixed;left:0;right:0;top:72px;z-index:4;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:3px solid var(--gold);padding:8px 12px;box-shadow:0 6px 16px rgba(0,0,0,.12);transform:translateY(-130%);transition:transform .22s ease}
+.jumpbar.on{transform:none}.jb{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:999px;font:700 15px/1.2 var(--body);white-space:nowrap}
+.jb-all{background:var(--ink);color:#fff}.jb-next{background:var(--cream);border:2px solid var(--line);max-width:46vw;overflow:hidden;text-overflow:ellipsis}.jb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.jl{flex:1;min-width:0;font:700 15px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--grey)}
+@media (max-width:900px){.hasacc .toc{display:none}}
+@media (min-width:901px){.hastoc .jumpbar{display:none}}
+@media print{.accbody{display:block!important;visibility:visible!important}.accall,.jumpbar,.chev{display:none!important}}
