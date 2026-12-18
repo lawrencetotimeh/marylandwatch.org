@@ -672,7 +672,11 @@ def kids_money():
 <ol class="actsteps"><li><b>Read one source yourself.</b> Open any linked record above and check the number.</li>
 <li><b>Call the County Council</b> at <a href="tel:+13019523700">301-952-3700</a> and ask one question: is casino money on top of the legal minimum, or inside it?</li>
 <li><b>Request the records from the county.</b> Use a ready letter below, in your own name. It goes straight to the county office that holds the records. The answer is due in 30 days.</li>
-<li><b>Take it higher.</b> Misuse of state money: Maryland Office of Legislative Audits fraud hotline, 1-877-FRAUD-11. Misconduct by public officials: Maryland Office of the State Prosecutor, osp.maryland.gov.</li>
+<li><b>Take it higher.</b><ul class="list">
+<li>Maryland Attorney General: <a href="tel:+14105766300">410-576-6300</a>, or toll free <a href="tel:+18887430023">1-888-743-0023</a>.</li>
+<li>Governor of Maryland: <a href="tel:+14109743901">410-974-3901</a>, or toll free <a href="tel:+18008118336">800-811-8336</a>.</li>
+<li>Misuse of state money: Maryland Office of Legislative Audits fraud hotline, 1-877-FRAUD-11.</li>
+<li>Misconduct by public officials: Maryland Office of the State Prosecutor, osp.maryland.gov.</li></ul></li>
 <li><b>Share this page</b> with a teacher or a parent in Prince George's County.</li></ol>
 %s
 <p class="small">Day 10 (working days): the agency should tell you if it needs more time. Day 30: the answer is due. Day 45 with no answer: contact Maryland's Public Access Ombudsman, free, 410-576-6560.</p></section>
