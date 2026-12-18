@@ -192,3 +192,7 @@ table.recon tbody tr:last-child th,table.recon tbody tr:last-child td{font-weigh
 .statusline{font-weight:800;color:var(--red);margin:.4rem 0}
 .tline li.tnow{border-top:2px dashed var(--red);padding-top:.6rem}
 .plainbox{background:#111;color:#fff;padding:1.1rem 1.3rem;margin:0 0 1rem;border-left:8px solid var(--gold,#EAAA00)}.plainbox .kick{color:var(--gold,#EAAA00);margin:0 0 .3rem}.plainbox .pw{font-size:1.2rem;line-height:1.5;margin:.3rem 0}
+
+/* kids money page */
+.storybox{background:var(--cream);border-left:8px solid var(--gold);border-radius:var(--r);padding:8px 22px 14px;margin:1.5rem 0;max-width:860px}.storybox p{font-size:20px;line-height:1.55;margin:.8em 0}.storybox h2{margin-top:.6em}
+.kidsban{display:block;background:var(--ink);color:#fff;border-left:10px solid var(--gold);border-radius:var(--r);padding:18px 22px;margin:18px 0;text-decoration:none}.kidsban b{display:block;font-family:var(--display);font-size:32px;line-height:1.1;margin:.15em 0;color:#fff}.kidsban span{display:block;color:#eee}.kidsban .kick{color:var(--gold)}.kidsban:hover b,.kidsban:focus b{text-decoration:underline}

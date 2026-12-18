@@ -196,6 +196,7 @@ def home():
 <div class="herobtns"><a class="btn btn-gold btn-lg" href="/pg-county/">Start with Prince George's County</a><a class="btn btn-ghost btn-lg" href="%s">Download the case file</a></div>
 </div></section>
 
+<section class="wrap"><a class="kidsban" href="/pg-county/kids-money/"><span class="kick">New &middot; Schools</span><b>What happened to the kids\' money for school?</b><span>The casino is paying. The law says that money is extra. The county\'s books count it inside the minimum.</span></a></section>
 <section class="wrap counties" aria-labelledby="ch"><h2 id="ch">Pick a county and follow the money</h2>
 <div class="tabs" role="list">%s%s</div>
 <p class="small">Prince George's County is live. The other 23 jurisdictions are next. Want to help build your county's file? <a href="/act/#volunteer">Here's how.</a></p>
@@ -251,6 +252,7 @@ def county():
 <div class="stat"><span class="n" data-count="%d">%d</span><span>records that would settle them</span></div>
 <div class="stat"><span class="n" data-count="%d">%d</span><span>open questions</span></div>
 </section>
+<section class="wrap"><a class="kidsban" href="/pg-county/kids-money/"><span class="kick">New &middot; Schools</span><b>What happened to the kids\' money for school?</b><span>The casino is paying. The law says that money is extra. The county\'s books count it inside the minimum.</span></a></section>
 <section class="wrap"><p class="dlrow"><a class="btn btn-dark" href="/files/pg-county-payments-cited.csv" download>Download every payment we cite (CSV)</a> <span class="small">For auditors and reporters: one row per county payment, with the case, fiscal year, payee, agency, amount, description and the county dataset it came from. Each case page also has a year-by-year money table.</span></p></section>
 <section class="wrap" aria-labelledby="cl"><h2 id="cl">All cases</h2>
 <div class="filters"><label for="q">Search cases</label><input id="q" type="search" placeholder="Name, group or topic" autocomplete="off">
@@ -605,6 +607,65 @@ def council_page():
                                       [('Home', '/'), ("Prince George's County", '/pg-county/'), ('Council', None)], '/pg-county/council/'))
 
 
+def kids_money():
+    import kids as K
+    def ks(k):
+        t, u = K.L[k]
+        return '<a class="src" href="%s" target="_blank" rel="noopener noreferrer">%s<span class="vh"> (opens source)</span></a>' % (E(u), E(t))
+    story = ''.join('<p>%s</p>' % E(p) for p in K.STORY)
+    tl = ''.join('<li><span class="tdate">%s</span><div>%s %s <span class="srcs">%s</span></div></li>' % (E(d), tag(l), E(t), ' '.join(ks(r) for r in refs)) for d, t, l, refs in K.TL)
+    tl += ('<li class="topen tnow"><span class="tdate">Now: open</span><div><b>This timeline is not complete.</b> Still waiting on the county\'s math, a legal opinion on the 2015 law and the grant paperwork. '
+           'Until that paperwork is public, this case is not cleared. <a href="#records">Records that would settle it</a></div></li>')
+    money_rows = ''.join('<tr><th scope="row">%s</th><td><b>%s</b></td><td>%s %s <span class="srcs">%s</span></td></tr>' % (E(a), E(b), tag(l), E(n), ' '.join(ks(r) for r in refs)) for a, b, n, l, refs in K.MONEY)
+    who = ''.join('<div class="flag"><h3>%s</h3><p><b>%s</b></p><ul class="list">%s</ul><p class="srcs">%s</p></div>' % (E(a), E(b), ''.join('<li>%s</li>' % E(x) for x in items), ' '.join(ks(r) for r in refs)) for a, b, items, refs in K.WHO)
+    recs = ''.join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (E(a), E(b)) for a, b in K.RECORDS)
+    qs = ''.join('<li>%s</li>' % E(q) for q in K.QUESTIONS)
+    their = ''.join('<li>%s %s <span class="srcs">%s</span></li>' % (tag(l), E(t), ' '.join(ks(r) for r in refs)) for l, t, refs in K.THEIRS)
+    toc = [('story', 'The story'), ('timeline', 'Timeline'), ('money', 'The money'), ('who', 'Who did what'), ('rules', 'The rules that apply'), ('records', 'Records that would settle it'), ('questions', 'Open questions'), ('theirs', 'Their side'), ('fixes', 'Five fixes'), ('act', 'What you can do')]
+    tochtml = ''.join('<li><a href="#%s">%s</a></li>' % (a, t) for a, t in toc)
+    body = """
+<section class="hero hero-sm hero-case"><div class="wrap">
+<p class="kick">Prince George's County &middot; Schools</p><h1>What happened to the kids' money for school?</h1>
+<p class="who"><b>Who:</b> Board of Education, County Council, County Executive, State of Maryland</p>
+<div class="bignum"><span class="n">$292 million</span> %s<p class="small">School system savings spent in two years. Cuts are coming. The casino is still paying.</p></div>
+<p class="lead"><b>Why it matters to residents:</b> The county's own law says casino money must add to what schools get. The county's own books count it inside the legal minimum.</p>
+<div class="herobtns"><a class="btn btn-gold" href="#act">What can I do?</a><button class="btn btn-ghost share" data-title="What happened to the kids' money for school?">Share this page</button></div>
+</div></section>
+<div class="wrap"><section id="story" class="storybox"><h2>The story, in plain words</h2>%s</section></div>
+<div class="wrap casegrid">
+<aside class="toc" aria-label="On this page"><p class="kick">On this page</p><ol>%s</ol>
+<p class="small">Open since: <b>Dec. 17, 2026</b></p></aside>
+<div class="casebody">
+<div class="openbox" role="note"><p class="obh">Status: OPEN. Not cleared.</p><p>Nothing here is treated as fine until paperwork proves it. No court, auditor or ethics board has ruled on how the county counts casino money. Residents, reporters, Council members and the County Auditor can all ask for these records. <a href="#act">What you can do</a></p></div>
+<section id="timeline"><h2>Timeline</h2><p class="small">Every timeline stays open until the paperwork is public.</p><ol class="tline">%s</ol></section>
+<section id="money"><h2>The money</h2><div class="tablewrap"><table class="recon"><thead><tr><th scope="col">What</th><th scope="col">Amount</th><th scope="col">Detail and source</th></tr></thead><tbody>%s</tbody></table></div></section>
+<section id="who"><h2>Who did what</h2><p class="small">Each office is listed with what the records show, and nothing more.</p>%s</section>
+<section id="rules"><h2>The rules that apply</h2><ul class="list">
+<li><b>County law, CB-33-2015, Section 2.</b> Casino money reserved for education "shall be used to supplement, not supplant, other county general fund revenue already allocated" to the schools, the community college and the library. %s</li>
+<li><b>County Code Sec. 10-309.01, as amended by CB-032-2024.</b> Half of annual local gaming revenue, up to $25 million, for "education purposes and support for senior citizens." %s</li>
+<li><b>Maryland Education Article Sec. 5-235.</b> The county must fund schools at least at the Maintenance of Effort level. The state's report shows the county met it. %s</li>
+<li><b>Maryland Constitution, Article XIX, as amended in 2018.</b> State casino money for schools must add to school funding. This applies to the state budget. %s</li>
+</ul><p class="small">General information, not legal advice. Read the source. We have not confirmed whether Section 2 of the 2015 law is still in force after later amendments.</p></section>
+<section id="records"><h2>Records that would settle it</h2><div class="tablewrap"><table><thead><tr><th scope="col">Record</th><th scope="col">Who holds it</th></tr></thead><tbody>%s</tbody></table></div></section>
+<section id="questions"><h2>Questions that need answers</h2><ol class="qs">%s</ol></section>
+<section id="theirs"><h2>Their side</h2><ul class="list">%s</ul></section>
+<section id="fixes"><h2>Five fixes</h2><p class="small">These are Maryland Watch recommendations, not findings.</p><ol class="qs">
+<li>Casino money on top of the legal minimum, shown in the county budget every year.</li>
+<li>No cooperative or sole source school contract without a written price check, posted online.</li>
+<li>Papers given to the school board must show the fees, the revenue split and any audit finding.</li>
+<li>Every school contract over $100,000 posted online.</li>
+<li>Every vote recorded by name in the minutes.</li></ol></section>
+<section id="act" class="act"><h2>What you can do</h2>
+<ol class="actsteps"><li><b>Read one source yourself.</b> Open any linked record above and check the number.</li>
+<li><b>Call the County Council</b> at 301-952-3700 and ask one question: is casino money on top of the legal minimum, or inside it?</li>
+<li><b>Request the information.</b> Email <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a> and we will send you the sources behind this page.</li>
+<li><b>Share this page</b> with a teacher or a parent in Prince George's County.</li></ol></section>
+<section><h2>Related cases</h2><ul class="list"><li><a href="/pg-county/second-district-cdc/">Second District CDC and casino local impact money</a></li><li><a href="/pg-county/cr-060-victory-church/">CR-060: $4 million in casino money</a></li><li><a href="/pg-county/joans-house/">Joan's House</a></li><li><a href="/pg-county/council/">County Council: seats and key votes</a></li></ul></section>
+</div></div>""" % (tag('M'), story, tochtml, tl, money_rows, who, ks('cb33'), ks('cb32'), ks('moe25'), ks('q1'), recs, qs, their)
+    path = '/pg-county/kids-money/'
+    write(path, page(path, "What happened to the kids' money for school?", body, "The county's own law says casino money must add to what schools get. Its own books count it inside the legal minimum.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ("The kids' money", None)], '/pg-county/'))
+
+
 def notfound():
     body = '<section class="hero hero-sm"><div class="wrap"><h1>Page not found</h1><p class="lead">That page moved or never existed.</p><a class="btn btn-gold" href="/">Go to the home page</a></div></section>'
     write('/404.html', page('/404.html', 'Page not found', body))
@@ -620,7 +681,7 @@ def assets():
     shutil.copy(os.path.join(HERE, 'anton-latin-400-normal.woff'), OUT + '/assets/anton.woff')
     open(OUT + '/assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111"/><rect x="5" y="5" width="11" height="11" fill="#F2B705"/><rect x="16" y="5" width="11" height="11" fill="#C8102E"/><rect x="5" y="16" width="11" height="11" fill="#C8102E"/><rect x="16" y="16" width="11" height="11" fill="#F2B705"/></svg>')
     if os.path.exists(PDF_SRC): shutil.copy(PDF_SRC, OUT + '/files/' + PDF_NAME)
-    urls = ['/', '/pg-county/', '/pg-county/council/', '/pg-county/offices/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
+    urls = ['/', '/pg-county/', '/pg-county/kids-money/', '/pg-county/council/', '/pg-county/offices/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
     open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>%s%s</loc></url>' % (SITE, u) for u in urls) + '</urlset>')
     open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
     open(OUT + '/CNAME', 'w').write('marylandwatch.org\n')
@@ -638,6 +699,6 @@ def assets():
 if __name__ == '__main__':
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
-    assets(); home(); county(); council_page(); offices_page(); learn(); act(); about(); notfound()
+    assets(); home(); county(); council_page(); offices_page(); learn(); act(); about(); notfound(); kids_money()
     for i, c in enumerate(D.CASES): case_page(i, c)
     print('built', sum(len(f) for _, _, f in os.walk(OUT)), 'files')
