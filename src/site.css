@@ -196,3 +196,13 @@ table.recon tbody tr:last-child th,table.recon tbody tr:last-child td{font-weigh
 /* kids money page */
 .storybox{background:var(--cream);border-left:8px solid var(--gold);border-radius:var(--r);padding:8px 22px 14px;margin:1.5rem 0;max-width:860px}.storybox p{font-size:20px;line-height:1.55;margin:.8em 0}.storybox h2{margin-top:.6em}
 .kidsban{display:block;background:var(--ink);color:#fff;border-left:10px solid var(--gold);border-radius:var(--r);padding:18px 22px;margin:18px 0;text-decoration:none}.kidsban b{display:block;font-family:var(--display);font-size:32px;line-height:1.1;margin:.15em 0;color:#fff}.kidsban span{display:block;color:#eee}.kidsban .kick{color:var(--gold)}.kidsban:hover b,.kidsban:focus b{text-decoration:underline}
+.moneyt td b{font-family:var(--display);font-size:26px;font-weight:400;white-space:nowrap}
+.actbar{display:none}
+@media (max-width:700px){
+.moneyt thead{position:absolute;left:-9999px}.moneyt,.moneyt tbody,.moneyt tr,.moneyt th,.moneyt td{display:block;width:100%}
+.moneyt tr{padding:16px 16px 12px;border-bottom:1px solid var(--line)}.moneyt tr:last-child{border-bottom:0}.moneyt th,.moneyt td{padding:2px 0;border:0}
+.moneyt th{font-size:17px;color:var(--grey)}.moneyt td b{font-size:38px;line-height:1.15;display:block;margin:.1em 0 .2em}
+.actbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:4px solid var(--gold)}
+.actbar .btn{flex:1;min-height:50px;white-space:nowrap;padding:12px 10px}main:has(.actbar)+.foot{padding-bottom:120px}.tablewrap:has(.moneyt){overflow-x:visible}
+}
+@media print{.actbar{display:none!important}}

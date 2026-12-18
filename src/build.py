@@ -136,7 +136,7 @@ def vote_block(v):
 DL_HREF = FORM_URL or '/files/' + PDF_NAME
 
 # ------------------------------------------------------------------ layout
-def page(path, title, body, desc='', crumbs=None, active=''):
+def page(path, title, body, desc='', crumbs=None, active='', og='default'):
     depth = path.strip('/').count('/') + (1 if path.strip('/') else 0)
     crumb = ''
     if crumbs:
@@ -149,7 +149,7 @@ def page(path, title, body, desc='', crumbs=None, active=''):
 <html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title><meta name="description" content="%s">
 <meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">
-<meta property="og:url" content="%s%s"><meta name="theme-color" content="#111111">
+<meta property="og:url" content="%s%s"><meta property="og:image" content="%s/assets/og/%s.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#111111">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v=%s">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -168,7 +168,7 @@ def page(path, title, body, desc='', crumbs=None, active=''):
 <p class="small">The power of the people is greater than the people in power.</p>
 </div></footer>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "09c1b9fe3046455db3f0231fdd0e24f7"}'></script><script src="/assets/site.js?v=%s" defer></script>
-</body></html>''' % (E(full_title), E(desc), E(full_title), E(desc), SITE, path, VER, navh, DL_HREF, crumb, body, E(D.AS_OF), VER)
+</body></html>''' % (E(full_title), E(desc), E(full_title), E(desc), SITE, path, SITE, og, VER, navh, DL_HREF, crumb, body, E(D.AS_OF), VER)
 
 
 def write(path, doc):
@@ -638,7 +638,7 @@ def kids_money():
 <div class="casebody">
 <div class="openbox" role="note"><p class="obh">Status: OPEN. Not cleared.</p><p>Nothing here is treated as fine until paperwork proves it. No court, auditor or ethics board has ruled on how the county counts casino money. Residents, reporters, Council members and the County Auditor can all ask for these records. <a href="#act">What you can do</a></p></div>
 <section id="timeline"><h2>Timeline</h2><p class="small">Every timeline stays open until the paperwork is public.</p><ol class="tline">%s</ol></section>
-<section id="money"><h2>The money</h2><div class="tablewrap"><table class="recon"><thead><tr><th scope="col">What</th><th scope="col">Amount</th><th scope="col">Detail and source</th></tr></thead><tbody>%s</tbody></table></div></section>
+<section id="money"><h2>The money</h2><div class="tablewrap"><table class="moneyt"><thead><tr><th scope="col">What</th><th scope="col">Amount</th><th scope="col">Detail and source</th></tr></thead><tbody>%s</tbody></table></div></section>
 <section id="who"><h2>Who did what</h2><p class="small">Each office is listed with what the records show, and nothing more.</p>%s</section>
 <section id="rules"><h2>The rules that apply</h2><ul class="list">
 <li><b>County law, CB-33-2015, Section 2.</b> Casino money reserved for education "shall be used to supplement, not supplant, other county general fund revenue already allocated" to the schools, the community college and the library. %s</li>
@@ -657,13 +657,14 @@ def kids_money():
 <li>Every vote recorded by name in the minutes.</li></ol></section>
 <section id="act" class="act"><h2>What you can do</h2>
 <ol class="actsteps"><li><b>Read one source yourself.</b> Open any linked record above and check the number.</li>
-<li><b>Call the County Council</b> at 301-952-3700 and ask one question: is casino money on top of the legal minimum, or inside it?</li>
+<li><b>Call the County Council</b> at <a href="tel:+13019523700">301-952-3700</a> and ask one question: is casino money on top of the legal minimum, or inside it?</li>
 <li><b>Request the information.</b> Email <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a> and we will send you the sources behind this page.</li>
 <li><b>Share this page</b> with a teacher or a parent in Prince George's County.</li></ol></section>
 <section><h2>Related cases</h2><ul class="list"><li><a href="/pg-county/second-district-cdc/">Second District CDC and casino local impact money</a></li><li><a href="/pg-county/cr-060-victory-church/">CR-060: $4 million in casino money</a></li><li><a href="/pg-county/joans-house/">Joan's House</a></li><li><a href="/pg-county/council/">County Council: seats and key votes</a></li></ul></section>
-</div></div>""" % (tag('M'), story, tochtml, tl, money_rows, who, ks('cb33'), ks('cb32'), ks('moe25'), ks('q1'), recs, qs, their)
+</div></div>
+<div class="actbar" role="region" aria-label="Take action"><a class="btn btn-gold" href="tel:+13019523700">Call the Council</a><button class="btn btn-ghost share" data-title="What happened to the kids' money for school?">Share</button></div>""" % (tag('M'), story, tochtml, tl, money_rows, who, ks('cb33'), ks('cb32'), ks('moe25'), ks('q1'), recs, qs, their)
     path = '/pg-county/kids-money/'
-    write(path, page(path, "What happened to the kids' money for school?", body, "The county's own law says casino money must add to what schools get. Its own books count it inside the legal minimum.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ("The kids' money", None)], '/pg-county/'))
+    write(path, page(path, "What happened to the kids' money for school?", body, "The county's own law says casino money must add to what schools get. Its own books count it inside the legal minimum.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ("The kids' money", None)], '/pg-county/', og='kids-money'))
 
 
 def notfound():
@@ -676,6 +677,7 @@ def assets():
     os.makedirs(OUT + '/files', exist_ok=True)
     os.makedirs(OUT + '/assets/council', exist_ok=True)
     for f in os.listdir(os.path.join(HERE, 'photos')): shutil.copy(os.path.join(HERE, 'photos', f), OUT + '/assets/council/' + f)
+    shutil.copytree(os.path.join(HERE, 'og'), OUT + '/assets/og')
     shutil.copy(os.path.join(HERE, 'site.css'), OUT + '/assets/site.css')
     shutil.copy(os.path.join(HERE, 'site.js'), OUT + '/assets/site.js')
     shutil.copy(os.path.join(HERE, 'anton-latin-400-normal.woff'), OUT + '/assets/anton.woff')
