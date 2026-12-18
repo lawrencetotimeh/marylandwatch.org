@@ -23,7 +23,7 @@ h3{font-size:21px;line-height:1.3;margin:1.2em 0 .4em}
 .nav{display:flex;align-items:center;gap:6px}.nav a{color:#fff;text-decoration:none;font-weight:700;padding:12px 14px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover,.nav a[aria-current]{background:#2c2c2c;color:var(--gold)}.nav a.navdl{color:var(--ink);background:var(--gold);margin-left:8px}.nav a.navdl:hover{background:#ffd23f;color:var(--ink)}
 .menu{display:none;background:transparent;color:#fff;border:2px solid #fff;border-radius:8px;font:700 16px var(--body);padding:10px 16px;min-height:44px;cursor:pointer}
-@media (max-width:860px){.menu{display:block}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--ink);flex-direction:column;align-items:stretch;padding:8px 16px 16px}.nav.open{display:flex}.nav a.navdl{margin:8px 0 0;justify-content:center}}
+@media (max-width:1040px){.menu{display:block}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--ink);flex-direction:column;align-items:stretch;padding:8px 16px 16px}.nav.open{display:flex}.nav a.navdl{margin:8px 0 0;justify-content:center}}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:14px 20px 0;margin:0;font-size:16px}.crumbs li+li:before{content:"›";margin-right:6px;color:var(--grey)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font:700 17px/1.2 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
 .btn:hover{transform:translateY(-1px)}.btn-lg{min-height:56px;font-size:19px;padding:14px 28px}
@@ -224,3 +224,5 @@ table.recon tbody tr:last-child th,table.recon tbody tr:last-child td{font-weigh
 @media (max-width:900px){.hasacc .toc{display:none}}
 @media (min-width:901px){.hastoc .jumpbar{display:none}}
 @media print{.accbody{display:block!important;visibility:visible!important}.accall,.jumpbar,.chev{display:none!important}}
+.famt{font-family:var(--display);font-size:32px;line-height:1.15;margin:.1em 0 .4em}.famt .tag{font-family:var(--body);vertical-align:middle}
+.nav a{white-space:nowrap}.brand{white-space:nowrap}@media (min-width:1041px) and (max-width:1300px){.nav{gap:2px}.nav a{padding:12px 10px;font-size:16px}.brand small{display:none}}

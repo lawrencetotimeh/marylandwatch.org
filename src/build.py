@@ -142,7 +142,7 @@ def page(path, title, body, desc='', crumbs=None, active='', og='default'):
     if crumbs:
         crumb = '<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>' + ''.join(
             ('<li><a href="%s">%s</a></li>' % (E(h), E(t))) if h else '<li aria-current="page">%s</li>' % E(t) for t, h in crumbs) + '</ol></nav>'
-    nav = [('/pg-county/', 'Counties'), ('/pg-county/council/', 'Council'), ('/pg-county/offices/', 'Offices'), ('/learn/', 'Learn'), ('/act/', 'Take action'), ('/about/', 'About')]
+    nav = [('/pg-county/', 'Counties'), ('/pg-county/schools/', 'Schools'), ('/pg-county/council/', 'Council'), ('/pg-county/offices/', 'Offices'), ('/learn/', 'Learn'), ('/act/', 'Take action'), ('/about/', 'About')]
     navh = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if active == h else '', t) for h, t in nav)
     full_title = (title + ' | Maryland Watch') if title != 'Maryland Watch' else 'Maryland Watch: follow the money in Maryland counties'
     return '''<!doctype html>
@@ -680,11 +680,57 @@ def kids_money():
 <li><b>Share this page</b> with a teacher or a parent in Prince George's County.</li></ol>
 %s
 <p class="small">Day 10 (working days): the agency should tell you if it needs more time. Day 30: the answer is due. Day 45 with no answer: contact Maryland's Public Access Ombudsman, free, 410-576-6560.</p></section>
-<section><h2>Related cases</h2><ul class="list"><li><a href="/pg-county/second-district-cdc/">Second District CDC and casino local impact money</a></li><li><a href="/pg-county/cr-060-victory-church/">CR-060: $4 million in casino money</a></li><li><a href="/pg-county/joans-house/">Joan's House</a></li><li><a href="/pg-county/council/">County Council: seats and key votes</a></li></ul></section>
+<section><h2>Related cases</h2><ul class="list"><li><a href="/pg-county/schools/">PGCPS: what the auditors already found</a></li><li><a href="/pg-county/second-district-cdc/">Second District CDC and casino local impact money</a></li><li><a href="/pg-county/cr-060-victory-church/">CR-060: $4 million in casino money</a></li><li><a href="/pg-county/joans-house/">Joan's House</a></li><li><a href="/pg-county/council/">County Council: seats and key votes</a></li></ul></section>
 </div></div>
 <div class="actbar" role="region" aria-label="Take action"><a class="btn btn-gold" href="tel:+13019523700">Call the Council</a><button class="btn btn-ghost share" data-title="What happened to the kids' money for school?">Share</button></div>""" % (tag('M'), story, tochtml, tl, money_rows, who, ks('cb33'), ks('cb32'), ks('moe25'), ks('q1'), recs, qs, their, letters)
     path = '/pg-county/kids-money/'
-    write(path, page(path, "What happened to the kids' money for school?", body, "The county's own law says casino money must add to what schools get. Its own books count it inside the legal minimum.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ("The kids' money", None)], '/pg-county/', og='kids-money'))
+    write(path, page(path, "What happened to the kids' money for school?", body, "The county's own law says casino money must add to what schools get. Its own books count it inside the legal minimum.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ('Schools', '/pg-county/schools/'), ("The kids' money", None)], '/pg-county/schools/', og='kids-money'))
+
+
+def schools_page():
+    import schools as S
+    def ks(k):
+        t, u = S.L[k]
+        return '<a class="src" href="%s" target="_blank" rel="noopener noreferrer">%s<span class="vh"> (opens source)</span></a>' % (E(u), E(t))
+    secs = ''
+    n = 0
+    for gid, head, intro, flags in S.GROUPS:
+        cards = ''
+        for title, amt, lab, shows, theirs, close, refs in flags:
+            n += 1
+            cards += """<div class="flag"><h3>%s</h3><p class="famt">%s %s</p><ul class="list">%s</ul>
+<p><b>Their side:</b> %s</p><p><b>What would close it:</b> %s</p><p class="statusline">Status: OPEN. Not cleared.</p><p class="srcs">%s</p></div>""" % (
+                E(title), E(amt), tag(lab), ''.join('<li>%s</li>' % E(x) for x in shows), E(theirs), E(close), ' '.join(ks(r) for r in refs))
+        secs += '<section id="%s"><h2>%s</h2><p class="small">%s</p>%s</section>' % (gid, E(head), E(intro), cards)
+    toc = [(g[0], g[1]) for g in S.GROUPS] + [('pattern', 'The pattern'), ('act', 'What you can do')]
+    tochtml = ''.join('<li><a href="#%s">%s</a></li>' % (a, E(t)) for a, t in toc)
+    body = """
+<section class="hero hero-sm hero-case"><div class="wrap">
+<p class="kick">Prince George's County &middot; Schools</p><h1>PGCPS: what the auditors already found</h1>
+<p class="who"><b>Who:</b> Prince George's County Public Schools and the Board of Education</p>
+<div class="bignum"><span class="n">%d red flags</span> %s<p class="small">Each one comes from a state audit, an Inspector General report or the school system's own books. Every one is still open.</p></div>
+<p class="lead"><b>Why it matters to residents:</b> The school system spent $292 million of its savings in two years and is cutting. The same weak spots in how it buys and checks spending have been written up again and again.</p>
+<div class="herobtns"><a class="btn btn-gold" href="#act">What can I do?</a><button class="btn btn-ghost share" data-title="PGCPS: what the auditors already found">Share this page</button></div>
+</div></section>
+<div class="wrap"><a class="kidsban" href="/pg-county/kids-money/"><span class="kick">Start here</span><b>What happened to the kids' money for school?</b><span>The casino money, the county and the legal minimum, in plain words.</span></a></div>
+<div class="wrap casegrid">
+<aside class="toc" aria-label="On this page"><p class="kick">On this page</p><ol>%s</ol>
+<p class="small">Open since: <b>Dec. 17, 2026</b></p></aside>
+<div class="casebody">
+<div class="openbox" role="note"><p class="obh">Status: OPEN. Not cleared.</p><p>A finding by an auditor or an Inspector General is their finding. It is not a criminal charge, and nobody named or unnamed here is accused of a crime. Each item stays open until the paperwork that closes it is public.</p></div>
+%s
+<section id="pattern"><h2>The pattern</h2><p>Three official sources, at three different times, describe the same weak spots.</p><ol class="qs">%s</ol>
+<p><b>What we can say:</b> the same control gap shows up in the auditor's findings, the Inspector General's cases and a current Board vote.</p>
+<p><b>What we cannot say:</b> that any person acted corruptly, that any contract is void, or that these flags caused the deficit.</p></section>
+<section id="act" class="act"><h2>What you can do</h2>
+<ol class="actsteps"><li><b>Read one source yourself.</b> Open any linked report above and check the number.</li>
+<li><b>Speak at a Board of Education meeting.</b> Ask one question from this page and ask for the answer in writing.</li>
+<li><b>Report what you know.</b> Maryland Inspector General for Education: oige.maryland.gov. Maryland Office of Legislative Audits fraud hotline: 1-877-FRAUD-11.</li>
+<li><b>Take it higher.</b> Maryland Attorney General: <a href="tel:+14105766300">410-576-6300</a>. Governor of Maryland: <a href="tel:+14109743901">410-974-3901</a>.</li>
+<li><b>Share this page</b> with a teacher or a parent in Prince George's County.</li></ol></section>
+</div></div>""" % (n, tag('V'), tochtml, secs, ''.join('<li>%s</li>' % E(x) for x in S.PATTERN))
+    path = '/pg-county/schools/'
+    write(path, page(path, 'PGCPS: what the auditors already found', body, "Red flags in Prince George's County Public Schools spending, each from a state audit, an Inspector General report or the school system's own books.", [('Home', '/'), ("Prince George's County", '/pg-county/'), ('Schools', None)], '/pg-county/schools/'))
 
 
 def notfound():
@@ -703,7 +749,7 @@ def assets():
     shutil.copy(os.path.join(HERE, 'anton-latin-400-normal.woff'), OUT + '/assets/anton.woff')
     open(OUT + '/assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#111"/><rect x="5" y="5" width="11" height="11" fill="#F2B705"/><rect x="16" y="5" width="11" height="11" fill="#C8102E"/><rect x="5" y="16" width="11" height="11" fill="#C8102E"/><rect x="16" y="16" width="11" height="11" fill="#F2B705"/></svg>')
     if os.path.exists(PDF_SRC): shutil.copy(PDF_SRC, OUT + '/files/' + PDF_NAME)
-    urls = ['/', '/pg-county/', '/pg-county/kids-money/', '/pg-county/council/', '/pg-county/offices/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
+    urls = ['/', '/pg-county/', '/pg-county/schools/', '/pg-county/kids-money/', '/pg-county/council/', '/pg-county/offices/', '/learn/', '/act/', '/about/'] + ['/pg-county/%s/' % c['slug'] for c in D.CASES]
     open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>%s%s</loc></url>' % (SITE, u) for u in urls) + '</urlset>')
     open(OUT + '/robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
     open(OUT + '/CNAME', 'w').write('marylandwatch.org\n')
@@ -721,6 +767,6 @@ def assets():
 if __name__ == '__main__':
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
-    assets(); home(); county(); council_page(); offices_page(); learn(); act(); about(); notfound(); kids_money()
+    assets(); home(); county(); council_page(); offices_page(); learn(); act(); about(); notfound(); kids_money(); schools_page()
     for i, c in enumerate(D.CASES): case_page(i, c)
     print('built', sum(len(f) for _, _, f in os.walk(OUT)), 'files')
