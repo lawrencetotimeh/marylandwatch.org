@@ -10,7 +10,7 @@
    "dollars": 12822501.81,
    "dollars_label": "V",
    "dollars_note": "received FY2024 to FY2026; $2,447,906.28 paid out",
-   "hit": "Money set aside for recreation and youth programs in the county was routed to an out-of-state fiscal sponsor. $2.4 million was spent before anyone outside the Council could see on what.",
+   "hit": "Money set aside for recreation and youth programs in the county was routed to an out-of-state fiscal sponsor. $2.4 million was paid out with no public list of what it paid for.",
    "verified": [
     [
      "From FY2024 to FY2026 the Edward Charles Foundation received $12,822,501.81 in County Council grant money.",
@@ -621,7 +621,7 @@
      ]
     ],
     [
-     "CR-005-2025 (adopted Feb. 18, 2025) lists $4,250,000 a year FY2025 to FY2027. CR-019-2026 (adopted Apr. 14, 2026) lists $3,287,150 a year FY2026 to FY2028. FY2026 payments total $4,087,150, which matches neither plan.",
+     "CR-005-2025 (adopted Feb. 18, 2025) lists $4,250,000 a year FY2025 to FY2027. CR-019-2026 (adopted Apr. 14, 2026) lists $3,287,150 a year FY2026 to FY2028. FY2026 payments total $4,087,150: $3,287,150 from CR-019-2026 and $800,000 from CR-059-2025.",
      "V",
      [
       "cr005",
@@ -660,9 +660,9 @@
    ],
    "flags": [
     [
-     "Payments match neither plan",
-     "FY2026: $4,087,150 paid vs $4,250,000 (CR-005) or $3,287,150 (CR-019).",
-     "Which plan authorized each payment?"
+     "$800,000 more, and no report on it",
+     "CR-059-2025 lists $800,000 for federal worker support and senior services. No agreement, scope or report for it is posted.",
+     "What did the $800,000 pay for, and who got help?"
     ],
     [
      "No staff on record",
@@ -727,7 +727,7 @@
    ],
    "questions": [
     [
-     "Which plan authorized the $800,000?",
+     "What did the $800,000 under CR-059-2025 pay for, and where is the report?",
      "omb"
     ],
     [
@@ -941,7 +941,7 @@
    "dollars": 3025000,
    "dollars_label": "V",
    "dollars_note": "county payments FY2026",
-   "hit": "Churches file no public tax return, so grant agreements and reports are the only way residents can see how this money is spent.",
+   "hit": "We found no public tax return for this group. Grant agreements and reports are how residents can see how this money is spent.",
    "verified": [
     [
      "FY2026 county payments: $2,500,000 local impact (CR-019-2026), $350,000 community action, $160,000 discretionary, $15,000 \"other operating supplies\" from the Council office. Total $3,025,000.",
@@ -969,8 +969,8 @@
    "flags": [
     [
      "No public tax return",
-     "Churches are not required to file Form 990.",
-     "Agreements and reports are the only window."
+     "The IRS file lists this group as a public charity that files the short 990-N, not as a church. No return is posted.",
+     "Is a full tax return due for a year with $3 million in county money?"
     ],
     [
      "$15,000 for \"supplies\"",
@@ -1263,7 +1263,7 @@
    "dollars": 2870051,
    "dollars_label": "M",
    "dollars_note": "county grants reviewed in 17 audits that recommended stopping funding",
-   "hit": "When auditors find a grant was misused, the public never learns whether the money came back. Two of these groups were paid again by other county agencies.",
+   "hit": "When auditors find a grant was misused, the public never learns whether the money came back. Three of these groups were paid again by other county agencies.",
    "verified": [
     [
      "At least 17 Council audit reports since 2013 recommend stopping or not approving more funding. Together they covered $2,870,051 in county grants (our math).",
