@@ -226,3 +226,14 @@ table.recon tbody tr:last-child th,table.recon tbody tr:last-child td{font-weigh
 @media print{.accbody{display:block!important;visibility:visible!important}.accall,.jumpbar,.chev{display:none!important}}
 .famt{font-family:var(--display);font-size:32px;line-height:1.15;margin:.1em 0 .4em}.famt .tag{font-family:var(--body);vertical-align:middle}
 .nav a{white-space:nowrap}.brand{white-space:nowrap}@media (min-width:1041px) and (max-width:1300px){.nav{gap:2px}.nav a{padding:12px 10px;font-size:16px}.brand small{display:none}}
+/* email first: teaching box and "I sent it" */
+.docbox{background:#fff;border-left:8px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0 18px}
+.docbox p{margin:.55em 0}.docbox .dbh{font-family:Anton,Impact,sans-serif;font-size:1.6rem;line-height:1.15;margin:0 0 .3rem}
+.sentit{margin-top:12px;border-top:2px solid var(--line);padding-top:12px}.sentit:empty{display:none}
+.sentit .btn{text-align:center}.sentit h5{font-size:19px;margin:.2em 0 .4em}.sentit p{margin:.5em 0}
+.sentit label{display:block;font-weight:700;margin:.4em 0}
+.sentit input[type=date]{display:block;font:18px var(--body);padding:10px 14px;border:2px solid var(--ink);border-radius:8px;min-height:48px;margin-top:6px;max-width:100%;background:#fff;color:var(--ink)}
+.sentit li{overflow-wrap:anywhere}
+.sentit ol{list-style:none;margin:10px 0;padding:0}.sentit li{border-left:5px solid var(--gold);padding:2px 0 2px 12px;margin:12px 0}
+.sentit .undo{background:none;border:0;padding:10px 0;min-height:44px;font:inherit;text-decoration:underline;cursor:pointer;color:var(--ink)}
+@media print{.sentit{display:none!important}}
