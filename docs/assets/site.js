@@ -47,7 +47,7 @@ $$('.copy').forEach(function(b){b.addEventListener('click',function(){var t=docu
  function link(c,x,h){var a=el('a',c,x);a.href=h;return a}
  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
  function put(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}
- function mail(to,s,b){return 'mailto:'+to+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)}
+ function mail(to,s,b){return 'mailto:'+to+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b.replace(/\r?\n/g,'\r\n'))}
  function icsText(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
  function fold(l){var o='',n=0;Array.from(l).forEach(function(ch){var b=unescape(encodeURIComponent(ch)).length;if(n+b>73){o+='\r\n ';n=1}o+=ch;n+=b});return o}
  hosts.forEach(function(h,i){var c=h.dataset.case,off=h.dataset.office,to=h.dataset.to,key='mw-sent:'+location.pathname+':'+i,page=location.origin+location.pathname;
