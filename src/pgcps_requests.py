@@ -10,7 +10,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..', 'docs')
 OUT = os.path.join(ROOT, 'pg-county', 'schools', 'request')
 BASE = '/pg-county/schools/request/'
 GOAL = 5
-AS_OF = 'January 1, 2027'
+AS_OF = 'January 2, 2027'
 PGCPS = ('ogc.mpia@pgcps.org', 'PGCPS Office of the General Counsel')
 OMB = ('BMoore@co.pg.md.us', "Prince George's County Office of Management and Budget")
 
@@ -214,7 +214,7 @@ def page(path, title, desc, crumbs, main, noindex=False):
             + '<title>%s</title><meta name="description" content="%s">\n' % (t, e(desc))
             + '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website">\n' % (t, e(desc))
             + '<meta property="og:url" content="%s"><meta property="og:image" content="https://marylandwatch.org/assets/og/default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#111111">\n' % url
-            + '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css?v=a70189f0"><link rel="stylesheet" href="/assets/requests.css?v=1">\n</head><body>\n'
+            + '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="stylesheet" href="/assets/site.css?v=a70189f0"><link rel="stylesheet" href="/assets/requests.css?v=2">\n</head><body>\n'
             + '<a class="skip" href="#main">Skip to content</a>\n<div class="flagbar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>\n<header class="top"><div class="wrap topin">\n'
             + '<a class="brand" href="/"><img class="mark" src="/assets/brand/mark.svg" alt="" width="30" height="33"><span><b>MARYLAND WATCH</b><small>PG County Watch Division</small></span></a>\n<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>\n'
             + '<nav id="nav" class="nav" aria-label="Main"><a href="/pg-county/">Counties</a><a href="/pg-county/schools/" aria-current="page">PGCPS</a><a href="/pg-county/council/">Council</a><a href="/pg-county/offices/">Offices</a><a href="/learn/">Learn</a><a href="/act/">Take action</a><a href="/about/">About</a><a class="btn btn-gold navdl" href="/files/Maryland-Watch-PG-County-Case-Files-v1.pdf">Get the case file</a></nav>\n</div></header>\n'
@@ -222,7 +222,7 @@ def page(path, title, desc, crumbs, main, noindex=False):
             + '<footer class="foot"><div class="wrap">\n<p class="fbig">The power of the people is greater than the people in power.</p>\n'
             + '<p>A red flag is a reason to ask, not a finding. No court, prosecutor, auditor or ethics board has made a finding on any case here unless the case says so. Records on this page as of ' + AS_OF + '.</p>\n'
             + '<p>Maryland Watch is a public oversight project. Send corrections or records: <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a></p>\n</div></footer>\n'
-            + '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "09c1b9fe3046455db3f0231fdd0e24f7"}\'></script><script src="/assets/site.js?v=a70189f0" defer></script><script src="/assets/requests.js?v=1" defer></script>\n</body></html>\n')
+            + '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "09c1b9fe3046455db3f0231fdd0e24f7"}\'></script><script src="/assets/site.js?v=a70189f0" defer></script><script src="/assets/requests.js?v=2" defer></script>\n</body></html>\n')
 
 
 def src(keys):
@@ -256,7 +256,7 @@ def build():
              + '<div class="bignum"><span class="n">%s</span><p class="small">%s</p></div>\n' % (e(big), e(why))
              + '<div class="herobtns"><a class="btn btn-gold" href="#send">Send this request</a><button class="btn btn-ghost share" data-title="%s">Share this page</button></div>\n</div></section>\n' % e(title)
              + '<div class="wrap prose"><section>' + src(srcs) + '<p class="small">Asking for a record is not an accusation. It is how the public checks the paperwork.</p></section>\n'
-             + '<section id="send"><h2>Send this request</h2>\n<p class="need" data-sent="%d"><b>%d of %d sent.</b> We need %d people on this record. Each person gets the same request in slightly different words.</p>\n' % (sent, sent, GOAL, GOAL)
+             + '<section id="send"><h2>Send this request</h2>\n<p class="need"><b>We need at least %d people on this record.</b> Each person gets the same request in slightly different words.</p>\n' % GOAL
              + '<ol class="actsteps"><li><b>Tap the button.</b> Your email opens with the letter written.</li>' + ('<li><b>Add your name, your email and a mailing address</b> at the bottom. PGCPS asks for a mailing address. Use one you are comfortable sharing, like a work address or P.O. box.</li>' if pg else '<li><b>Add your name and email</b> at the bottom. Read it over.</li>') + '<li><b>Press send.</b> Then come back and tap "I sent it" for your reminders.</li></ol>\n'
              + '<p><a class="btn btn-gold btn-big" id="openletter" href="email/">Open the letter in my email</a></p>\n'
              + '<div id="sent" class="sentit" data-case="%s" data-office="%s" data-to="%s"></div>\n' % (e(title), e(office), to)
@@ -276,17 +276,17 @@ def build():
               + '<p><a class="btn btn-dark btn-big" href="../#sent">I pressed send</a></p>\n'
               + '<p>Still not opening? <a href="../#send">Go back and copy the letter</a>, then send it to <a href="mailto:%s">%s</a>.</p></div>\n' % (to, to))
         write(slug + '/email/index.html', page(path + 'email/', 'Send: ' + title, 'Opens the request letter in your email.', crumbs, em, noindex=True))
-        cards.append((tier, '<li class="reqitem" data-tier="%d" data-sent="%d" data-href="%s"><a href="%s"><span class="rq">%s</span><span class="rbig">%s</span></a><span class="rcount">%d of %d sent</span></li>' % (tier, sent, path, path, e(title), e(big), sent, GOAL)))
+        cards.append((tier, '<li class="reqitem" data-tier="%d" data-sent="%d" data-href="%s"><a href="%s"><span class="rq">%s</span><span class="rbig">%s</span></a></li>' % (tier, sent, path, path, e(title), e(big))))
     first = ''.join(c for t, c in cards if t == 1)
     rest = ''.join(c for t, c in cards if t > 1)
     hub = ('<section class="hero hero-sm hero-case"><div class="wrap">\n<p class="kick">PGCPS: give us the records</p><h1>Pick one record. Send one email.</h1>\n'
            + '<p class="lead"><b>Why it matters:</b> The school system says it is about $138 million short for next year. Before anything is cut, the public should see the paperwork. Anyone can ask for it. It takes about 2 minutes.</p>\n'
            + '<div class="herobtns"><button class="btn btn-gold btn-big" id="pickone" type="button">We\'ll pick one for you</button><a class="btn btn-ghost" href="#all">See all %d</a></div>\n' % n
-           + '<p class="small herosmall">We need %d people on each record. The button hands you one that still needs people.</p>\n</div></section>\n' % GOAL
+           + '<p class="small herosmall">We need at least %d people on each record. The button hands you one.</p>\n</div></section>\n' % GOAL
            + '<div class="wrap prose"><section><h2>How it works</h2><ol class="actsteps"><li><b>Pick one record.</b> One person, one record. Different requests get more answers than copies of the same one.</li><li><b>Send the email.</b> The letter is written. You add your name.</li><li><b>Tap "I sent it."</b> You get a reminder on day 30.</li><li><b>Forward the answer</b> to <a href="mailto:MarylandWatch@proton.me">MarylandWatch@proton.me</a>. A "no" counts too.</li></ol>'
            + RULE + '</section>\n'
            + '<section id="all"><h2>Start with these %d</h2><ul class="reqlist">%s</ul>\n<h2>Then these</h2><ul class="reqlist">%s</ul>\n' % (sum(1 for t, _ in cards if t == 1), first, rest)
-           + '<p class="small">Counts are people who told us they sent it. Updated by hand, as of ' + AS_OF + '.</p></section>\n'
+           + '</section>\n'
            + BACK
            + '<section><h2>Good to know</h2><p><b>Who can send one?</b> Anyone. You do not have to live in the county, and you do not have to say why you want the record.</p><p><b>Will it cost me?</b> The first two hours of staff time are free. Every letter asks them to tell you before charging anything.</p><p><b>Can they say no?</b> Yes, to some records or parts of them. They have to name the law they are using. Send us the "no." It goes on the record too.</p>'
            + '<p><b>Is asking an accusation?</b> No. A red flag is a reason to ask. These letters ask for documents, not explanations.</p>'
